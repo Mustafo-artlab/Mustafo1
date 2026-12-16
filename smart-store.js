@@ -1,9 +1,9 @@
 (function(app) {
   if (!app) return;
 
-  var STORE_KEY = "yr_pro_market_items_v7";
-  var CART_KEY = "yr_pro_market_cart_v7";
-  var FAV_KEY = "yr_pro_market_favs_v7";
+  var STORE_KEY = "yr_pro_market_items_v8";
+  var CART_KEY = "yr_pro_market_cart_v8";
+  var FAV_KEY = "yr_pro_market_favs_v8";
 
   var DEFAULT_PHONES = [
     {
@@ -198,10 +198,13 @@
     "#yrStoreFull{position:relative;flex:1 1 auto;width:100%;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 11px 18px;display:flex;flex-direction:column;gap:9px}",
     "#yrStoreFull::-webkit-scrollbar{display:none}",
 
-    ".mk-ai-search{display:flex;align-items:center;gap:5px;padding:4px 5px 4px 12px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.64);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 6px 18px rgba(20,25,35,.06);flex-shrink:0;clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px)}",
-    ".mk-search{flex:1;height:34px;border:none;background:transparent;font-size:13px;color:#1B1A18;outline:none;min-width:0}",
-    ".mk-ai-btn{height:34px;padding:0 11px;border:none;background:rgba(15,16,18,.9);color:#FFF;font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}",
-    ".mk-mic-btn{width:34px;height:34px;border:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.8);color:#1B1A18;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}",
+    ".mk-ai-search{display:flex;align-items:center;gap:6px;padding:4px 5px 4px 15px;border:1px solid rgba(255,255,255,.94);background:rgba(255,255,255,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 6px 18px rgba(20,25,35,.06);flex-shrink:0;border-radius:25px}",
+    ".mk-search{flex:1;height:36px;border:none;background:transparent;font-size:13.5px;color:#1B1A18;outline:none;min-width:0}",
+    ".mk-mic-btn,.mk-ai-btn{width:36px;height:36px;border-radius:50%;border:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;touch-action:manipulation;transition:transform .14s,background .14s}",
+    ".mk-mic-btn{background:rgba(0,0,0,.04);color:#1B1A18}",
+    ".mk-mic-btn:active,.mk-ai-btn:active{transform:scale(.9)}",
+    ".mk-ai-btn{background:#D5D2CA;color:#FFF}",
+    ".mk-ai-btn.ready{background:#0D0D0D;color:#FFF}",
 
     ".st-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}",
     ".st-tabs::-webkit-scrollbar{display:none}",
@@ -259,7 +262,7 @@
     ".card-row input{margin-bottom:0}"
   ].join("");
   document.head.appendChild(st);
-    var header = document.querySelector("header");
+      var header = document.querySelector("header");
   var brandEl = header ? header.querySelector(".brand") : null;
   var cc = document.getElementById("cc");
 
@@ -278,8 +281,8 @@
   fullWrap.innerHTML = [
     '<div class="mk-ai-search">',
     '  <input type="search" class="mk-search" id="mkSearchInp" placeholder="Smartfon qidiring yoki AI dan so\'rang...">',
-    '  <button type="button" class="mk-mic-btn" id="mkVoiceBtn" title="Ovozli AI">&#127908;</button>',
-    '  <button type="button" class="mk-ai-btn" id="mkAskAiBtn">&#10024; AI</button>',
+    '  <button type="button" class="mk-mic-btn" id="mkVoiceBtn" title="Ovozli AI"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg></button>',
+    '  <button type="button" class="mk-ai-btn" id="mkAskAiBtn" title="Yuborish / AI"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>',
     '</div>',
     '<div class="st-tabs" id="stTabs">',
     '  <button type="button" class="st-tab on" data-b="BARCHASI">Barchasi</button>',
@@ -513,7 +516,7 @@
     });
 
     if (!filtered.length) {
-      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:28px 12px;color:#55524C;font-size:13px">Mos smartfon topilmadi. Yuqoridagi <b>✨ AI</b> tugmasini bosib AI sotuvchidan so\'rang.</div>';
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:28px 12px;color:#55524C;font-size:13px">Mos smartfon topilmadi. Yuqoridagi <b>↑</b> tugmasini bosib AI sotuvchidan so\'rang.</div>';
       return;
     }
 
@@ -682,6 +685,8 @@
   }
 
   var searchInp = document.getElementById("mkSearchInp");
+  var askAiBtn = document.getElementById("mkAskAiBtn");
+
   function askAiFromSearch() {
     var txt = (searchInp.value || "").trim();
     setChatOpen(true);
@@ -690,12 +695,14 @@
       app.sendMessage(txt, { fromVoice: true });
       searchInp.value = "";
       searchQuery = "";
+      if (askAiBtn) askAiBtn.classList.remove("ready");
       renderGrid("");
     }
   }
 
   searchInp.addEventListener("input", function(e) {
     searchQuery = e.target.value || "";
+    if (askAiBtn) askAiBtn.classList.toggle("ready", searchQuery.trim().length > 0);
     renderGrid("");
   });
 
@@ -706,7 +713,7 @@
     }
   });
 
-  document.getElementById("mkAskAiBtn").addEventListener("click", askAiFromSearch);
+  askAiBtn.addEventListener("click", askAiFromSearch);
 
   document.getElementById("mkVoiceBtn").addEventListener("click", function() {
     setChatOpen(true);
