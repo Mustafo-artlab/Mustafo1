@@ -2499,14 +2499,16 @@ window.YR = (function() {
   });
 })(window.YR);
 </script>
-  <script>
+
+<script src="./fast-tts.js"></script>
+
+<script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function() {
     navigator.serviceWorker.register("./sw.js").catch(function() {});
   });
 }
-  </script>
-  
-</body>
+</script>
   <script src="./fast-tts.js"></script>
+</body>
 </html>
