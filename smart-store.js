@@ -1,12 +1,9 @@
 (function(app) {
   if (!app) return;
 
-  // =========================================================================
-  // 1. MARKETPLEYS BAZASI (CHEGiRMA, REYTING, BO'LIB TO'LASH, XARAKTERISTIKA)
-  // =========================================================================
-  var STORE_KEY = "yr_pro_market_items_v6";
-  var CART_KEY = "yr_pro_market_cart_v6";
-  var FAV_KEY = "yr_pro_market_favs_v6";
+  var STORE_KEY = "yr_pro_market_items_v7";
+  var CART_KEY = "yr_pro_market_cart_v7";
+  var FAV_KEY = "yr_pro_market_favs_v7";
 
   var DEFAULT_PHONES = [
     {
@@ -181,47 +178,38 @@
 
   var activeBrand = "BARCHASI";
   var searchQuery = "";
-  var sortMode = "popular";
   var compareQueue = [];
 
-  // =========================================================================
-  // 2. LIQUID GLASS + QIYA BURCHAK + MARKETPLEYS CSS
-  // =========================================================================
   var st = document.createElement("style");
   st.textContent = [
-    "@keyframes yrCardIn{0%{opacity:0;transform:translateY(18px) scale(.95)}100%{opacity:1;transform:translateY(0) scale(1)}}",
-    "@keyframes yrPulseGlow{0%,100%{box-shadow:0 8px 24px rgba(13,13,13,.24),0 0 0 0 rgba(27,94,64,.38)}50%{box-shadow:0 12px 28px rgba(13,13,13,.32),0 0 0 10px rgba(27,94,64,0)}}",
+    "@keyframes yrCardIn{0%{opacity:0;transform:translateY(16px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}",
     "@keyframes yrFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}",
 
     "html,body{height:100dvh!important;min-height:100dvh!important;margin:0;padding:0;overflow:hidden!important;background:radial-gradient(circle at 10% 15%,rgba(186,218,255,.6),transparent 42%),radial-gradient(circle at 88% 82%,rgba(195,238,218,.6),transparent 46%),linear-gradient(145deg,#F2F0EB,#E6EBF0 50%,#EEEBE4)!important}",
     "header{background:rgba(255,255,255,.46)!important;backdrop-filter:blur(22px) saturate(165%)!important;-webkit-backdrop-filter:blur(22px) saturate(165%)!important;border-bottom:1px solid rgba(255,255,255,.82)!important}",
 
-    ".hdr-shop-grp{display:flex;align-items:center;gap:6px}",
+    ".hdr-shop-grp{display:flex;align-items:center;gap:7px}",
     ".h-ico{position:relative;width:35px;height:35px;border:1px solid rgba(255,255,255,.88);background:rgba(255,255,255,.52);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 4px 12px rgba(20,25,35,.06);color:#1B1A18;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:14.5px;touch-action:manipulation;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:transform .15s}",
     ".h-ico:active{transform:scale(.88)}",
     ".h-ico.dark{background:rgba(15,16,18,.88);color:#FFF;border-color:rgba(255,255,255,.25)}",
     ".h-badge{position:absolute;top:-2px;right:-2px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#C8332B;color:#FFF;font-size:9.5px;font-weight:700;display:none;align-items:center;justify-content:center}",
     ".h-badge.on{display:inline-flex}",
 
-    "#yrStoreFull{position:relative;flex:1 1 auto;width:100%;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 11px 86px;display:flex;flex-direction:column;gap:9px}",
+    "#yrStoreFull{position:relative;flex:1 1 auto;width:100%;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 11px 18px;display:flex;flex-direction:column;gap:9px}",
     "#yrStoreFull::-webkit-scrollbar{display:none}",
 
-    ".mk-search-row{display:flex;gap:6px;flex-shrink:0}",
-    ".mk-search{flex:1;height:38px;padding:0 12px;border:1px solid rgba(255,255,255,.88);background:rgba(255,255,255,.58);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);font-size:13px;color:#1B1A18;outline:none;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}",
-    ".mk-sort{height:38px;padding:0 8px;border:1px solid rgba(255,255,255,.88);background:rgba(255,255,255,.58);backdrop-filter:blur(16px);font-size:11.5px;font-weight:700;color:#1B1A18;outline:none;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}",
-
-    ".mk-banner{position:relative;flex-shrink:0;padding:10px 13px;background:linear-gradient(120deg,rgba(20,90,59,.86),rgba(18,32,48,.88));color:#FFF;border:1px solid rgba(255,255,255,.35);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 8px 20px rgba(15,25,35,.14)}",
-    ".mk-banner strong{font-size:12.5px;display:block;letter-spacing:.2px}",
-    ".mk-banner span{font-size:10.5px;opacity:.88}",
-    ".mk-b-tag{background:rgba(255,255,255,.2);padding:4px 8px;font-size:10px;font-weight:800;white-space:nowrap;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}",
+    ".mk-ai-search{display:flex;align-items:center;gap:5px;padding:4px 5px 4px 12px;border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.64);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 6px 18px rgba(20,25,35,.06);flex-shrink:0;clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px)}",
+    ".mk-search{flex:1;height:34px;border:none;background:transparent;font-size:13px;color:#1B1A18;outline:none;min-width:0}",
+    ".mk-ai-btn{height:34px;padding:0 11px;border:none;background:rgba(15,16,18,.9);color:#FFF;font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}",
+    ".mk-mic-btn{width:34px;height:34px;border:1px solid rgba(0,0,0,.08);background:rgba(255,255,255,.8);color:#1B1A18;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}",
 
     ".st-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}",
     ".st-tabs::-webkit-scrollbar{display:none}",
-    ".st-tab{background:rgba(255,255,255,.5);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.85);padding:5px 11px;font-size:11px;font-weight:700;color:#4B4843;cursor:pointer;white-space:nowrap;touch-action:manipulation;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}",
+    ".st-tab{background:rgba(255,255,255,.52);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.85);padding:5px 11px;font-size:11px;font-weight:700;color:#4B4843;cursor:pointer;white-space:nowrap;touch-action:manipulation;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}",
     ".st-tab.on{background:rgba(15,16,18,.9);color:#FFF;border-color:rgba(255,255,255,.25)}",
 
     ".st-vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}",
-    ".ph-wrap{position:relative;filter:drop-shadow(0 8px 18px rgba(25,35,50,.08));animation:yrCardIn .38s cubic-bezier(.2,.8,.2,1) both}",
+    ".ph-wrap{position:relative;filter:drop-shadow(0 8px 18px rgba(25,35,50,.08));animation:yrCardIn .36s cubic-bezier(.2,.8,.2,1) both}",
     ".ph-card{position:relative;overflow:hidden;background:linear-gradient(155deg,rgba(255,255,255,.72),rgba(255,255,255,.34));backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);border:1px solid rgba(255,255,255,.88);padding:9px;display:flex;flex-direction:column;justify-content:space-between;gap:5px;clip-path:polygon(15px 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%,0 15px);transition:transform .16s}",
     ".ph-card:active{transform:scale(.97)}",
     ".ph-card.hit{background:linear-gradient(155deg,rgba(255,255,255,.92),rgba(218,236,255,.55));border-color:#0D0D0D}",
@@ -245,18 +233,16 @@
     ".ph-cmp.on{background:#1B5E40;color:#FFF;border-color:#1B5E40}",
     ".ph-buy{width:100%;padding:6.5px 8px;border:none;background:rgba(15,16,18,.92);color:#FFF;font-size:10.5px;font-weight:700;cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}",
 
-    "#yrCornerChatBtn{position:fixed;right:14px;bottom:14px;z-index:95;height:46px;padding:0 16px;border:1px solid rgba(255,255,255,.4);background:rgba(14,16,18,.9);backdrop-filter:blur(18px);color:#FFF;display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;cursor:pointer;touch-action:manipulation;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);animation:yrPulseGlow 2.8s infinite}",
-    "#yrCornerChatDrawer{display:none;position:fixed;right:10px;bottom:68px;width:calc(100vw - 20px);max-width:392px;height:66dvh;max-height:540px;z-index:96;background:rgba(255,255,255,.78);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,.94);box-shadow:0 22px 54px rgba(15,20,30,.24);flex-direction:column;overflow:hidden;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);animation:yrCardIn .24s ease both}",
+    "#yrCornerChatDrawer{display:none;position:fixed;left:10px;right:10px;bottom:10px;max-width:420px;margin:0 auto;height:72dvh;max-height:580px;z-index:110;background:rgba(255,255,255,.86);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,.96);box-shadow:0 22px 54px rgba(15,20,30,.28);flex-direction:column;overflow:hidden;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);animation:yrCardIn .24s ease both}",
     "#yrCornerChatDrawer.open{display:flex}",
-    ".cc-hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.78);background:rgba(255,255,255,.48)}",
+    ".cc-hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.78);background:rgba(255,255,255,.55)}",
     ".cc-hdr strong{font-size:13px;color:#161513}",
     ".cc-cls{width:28px;height:28px;border:none;background:rgba(0,0,0,.08);color:#161513;font-weight:700;cursor:pointer;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}",
     "#yrCornerChatDrawer #cc{flex:1 1 auto;padding:10px 12px;overflow-y:auto}",
-    "#yrCornerChatDrawer .composer{position:relative;padding:8px 10px;background:rgba(255,255,255,.58);border-top:1px solid rgba(255,255,255,.82)}",
-    "#yrCornerChatDrawer .composer-inner{max-width:100%;margin:0}",
+    "#yrCornerChatDrawer .yr-moved-bar{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:100%!important;padding:8px 10px!important;background:rgba(255,255,255,.68)!important;border-top:1px solid rgba(255,255,255,.85)!important}",
 
     ".yr-modal{display:none;position:fixed;inset:0;background:rgba(18,22,28,.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:130;align-items:center;justify-content:center;padding:16px}",
-    ".yr-modal .mc{width:100%;max-width:375px;max-height:90dvh;overflow-y:auto;background:rgba(255,255,255,.86);backdrop-filter:blur(26px) saturate(170%);border:1px solid rgba(255,255,255,.95);padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.22);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);animation:yrCardIn .24s ease both}",
+    ".yr-modal .mc{width:100%;max-width:375px;max-height:90dvh;overflow-y:auto;background:rgba(255,255,255,.88);backdrop-filter:blur(26px) saturate(170%);border:1px solid rgba(255,255,255,.95);padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.22);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);animation:yrCardIn .24s ease both}",
     ".yr-modal h3{font-size:16px;margin-bottom:4px}",
     ".yr-modal p{font-size:12px;color:#55524C;margin-bottom:10px;line-height:1.45}",
     ".yr-modal input,.yr-modal select{width:100%;padding:10px 12px;border:1px solid rgba(0,0,0,.1);background:rgba(255,255,255,.9);font-size:14px;margin-bottom:8px;outline:none;border-radius:10px}",
@@ -273,18 +259,13 @@
     ".card-row input{margin-bottom:0}"
   ].join("");
   document.head.appendChild(st);
-    // =========================================================================
-  // 3. TEPADAGI IKONKALAR, TO'LIQ EKRAN MARKETPLEYS VA PASTKI BURCHAKDAGI CHAT
-  // =========================================================================
-  var header = document.querySelector("header");
+    var header = document.querySelector("header");
   var brandEl = header ? header.querySelector(".brand") : null;
   var cc = document.getElementById("cc");
-  var composer = document.querySelector(".composer");
 
   if (brandEl) {
     brandEl.innerHTML = [
       '<div class="hdr-shop-grp">',
-      '  <button type="button" class="h-ico" id="hVoiceBtn" title="Ovozli qidiruv">&#127908;</button>',
       '  <button type="button" class="h-ico" id="hFavBtn" title="Sevimlilar">&#9829;<span class="h-badge" id="hFavBadge">0</span></button>',
       '  <button type="button" class="h-ico" id="hCartBtn" title="Savat">&#128722;<span class="h-badge" id="hCartBadge">0</span></button>',
       '  <button type="button" class="h-ico dark" id="hAddBtn" title="Yangi tovar">+</button>',
@@ -295,18 +276,10 @@
   var fullWrap = document.createElement("section");
   fullWrap.id = "yrStoreFull";
   fullWrap.innerHTML = [
-    '<div class="mk-search-row">',
-    '  <input type="search" class="mk-search" id="mkSearchInp" placeholder="Smartfon, brend yoki kamera qidiring...">',
-    '  <select class="mk-sort" id="mkSortSel">',
-    '    <option value="popular">Ommabop</option>',
-    '    <option value="cheap">Avval arzon</option>',
-    '    <option value="expensive">Avval qimmat</option>',
-    '    <option value="rating">Reyting</option>',
-    '  </select>',
-    '</div>',
-    '<div class="mk-banner">',
-    '  <div><strong>Rasmiy Kafolat + Tezkor Pochta</strong><span>BTS, EMU, Fargo orqali 1-2 kunda • Humo / Uzcard</span></div>',
-    '  <div class="mk-b-tag">0% BO\'LIB</div>',
+    '<div class="mk-ai-search">',
+    '  <input type="search" class="mk-search" id="mkSearchInp" placeholder="Smartfon qidiring yoki AI dan so\'rang...">',
+    '  <button type="button" class="mk-mic-btn" id="mkVoiceBtn" title="Ovozli AI">&#127908;</button>',
+    '  <button type="button" class="mk-ai-btn" id="mkAskAiBtn">&#10024; AI</button>',
     '</div>',
     '<div class="st-tabs" id="stTabs">',
     '  <button type="button" class="st-tab on" data-b="BARCHASI">Barchasi</button>',
@@ -332,14 +305,14 @@
   ].join("");
 
   if (cc) chatDrawer.appendChild(cc);
-  if (composer) chatDrawer.appendChild(composer);
-  document.body.appendChild(chatDrawer);
 
-  var cornerBtn = document.createElement("button");
-  cornerBtn.type = "button";
-  cornerBtn.id = "yrCornerChatBtn";
-  cornerBtn.innerHTML = '<span>&#128172;</span><span>AI Chat</span>';
-  document.body.appendChild(cornerBtn);
+  var inpEl = document.getElementById("inp");
+  var bottomBar = document.querySelector(".composer") || (inpEl ? (inpEl.closest("footer, .foot, .in-wrap, .bar") || inpEl.parentNode.parentNode) : null);
+  if (bottomBar && bottomBar !== document.body) {
+    bottomBar.classList.add("yr-moved-bar");
+    chatDrawer.appendChild(bottomBar);
+  }
+  document.body.appendChild(chatDrawer);
 
   function setChatOpen(open) {
     chatDrawer.classList.toggle("open", !!open);
@@ -348,14 +321,8 @@
     }
   }
 
-  cornerBtn.addEventListener("click", function() {
-    setChatOpen(!chatDrawer.classList.contains("open"));
-  });
-  document.getElementById("ccCloseBtn").addEventListener("click", function() {
-    setChatOpen(false);
-  });
+  document.getElementById("ccCloseBtn").addEventListener("click", function() { setChatOpen(false); });
 
-  // Batafsil Ma'lumot Modali
   var detModal = document.createElement("div");
   detModal.className = "yr-modal";
   detModal.innerHTML = [
@@ -375,7 +342,6 @@
   document.body.appendChild(detModal);
   var currentDetailItem = null;
 
-  // Sevimlilar Modali
   var favModal = document.createElement("div");
   favModal.className = "yr-modal";
   favModal.innerHTML = [
@@ -388,7 +354,6 @@
   ].join("");
   document.body.appendChild(favModal);
 
-  // Savat, Pochta va Humo/Uzcard Avto-To'lov Modali
   var courierOptions = COURIERS.map(function(c) {
     return '<option value="' + c.id + '">' + c.name + ' (+' + fmtSum(c.fee) + ' | ' + c.eta + ')</option>';
   }).join("");
@@ -426,7 +391,6 @@
   ].join("");
   document.body.appendChild(cartModal);
 
-  // Yangi Smartfon Qo'shish Modali
   var addModal = document.createElement("div");
   addModal.className = "yr-modal";
   addModal.innerHTML = [
@@ -450,10 +414,7 @@
     '</div>'
   ].join("");
   document.body.appendChild(addModal);
-      // =========================================================================
-  // 4. VITRINA, SEVIMLILAR, SAVAT, SOLISHTIRISH VA QAT'IY AI SOTUVCHI
-  // =========================================================================
-  var grid = document.getElementById("stGrid");
+    var grid = document.getElementById("stGrid");
   var cartBadge = document.getElementById("hCartBadge");
   var favBadge = document.getElementById("hFavBadge");
   var paySystem = "HUMO";
@@ -551,12 +512,8 @@
       return hay.indexOf(q) !== -1;
     });
 
-    if (sortMode === "cheap") filtered.sort(function(a, b) { return a.priceNum - b.priceNum; });
-    else if (sortMode === "expensive") filtered.sort(function(a, b) { return b.priceNum - a.priceNum; });
-    else if (sortMode === "rating") filtered.sort(function(a, b) { return (b.rating || 0) - (a.rating || 0); });
-
     if (!filtered.length) {
-      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:28px 12px;color:#55524C;font-size:13px">Mos smartfon topilmadi. Qidiruvni tozalang yoki AI Chatdan so\'rang.</div>';
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:28px 12px;color:#55524C;font-size:13px">Mos smartfon topilmadi. Yuqoridagi <b>✨ AI</b> tugmasini bosib AI sotuvchidan so\'rang.</div>';
       return;
     }
 
@@ -681,7 +638,6 @@
     ].join("<br>");
   }
 
-  // QAT'IY CHEKLANGAN AI SOTUVCHI (FAQAT SMARTFON MARKET)
   app.getOwnerContextForAI = function() {
     var catalog = items.map(function(it, i) {
       return (i + 1) + ". " + it.name + " [" + it.brand + "] — Narxi: " + fmtSum(it.priceNum) + " (Oyiga " + calcMonthly(it.priceNum) + "). Xarakteristika: " + (it.specs || "") + ". Ustunligi: " + it.perks;
@@ -692,7 +648,7 @@
       "",
       "QAT'IY CHEKLOV:",
       "- Sen FAQAT smartfonlar, aksessuarlar, telefon tanlash, narxlar, bo'lib to'lash, xarakteristikalar, solishtirish, reklama/tavsiya, pochta yetkazib berish (BTS Express, EMU Express, Fargo, O'zbekiston Pochtasi) va to'lov (Humo, Uzcard) haqida gapirasan.",
-      "- Do'kon va smartfonlarga aloqasi bo'lmagan BOSHQA HAR QANDAY MAVZUGA (ob-havo, tarix, dasturlash, ovqat, sport, siyosat, hazil, umumiy savollar) ASLO javob berma!",
+      "- Do'kon va smartfonlarga aloqasi bo'lmagan BOSHQA HAR QANDAY MAVZUGA ASLO javob berma!",
       "- Bunday savol bo'lsa faqat 1-2 gap bilan muloyim rad et: «Kechirasiz, men faqat Smartfon Market do'konidagi telefonlar bo'yicha maslahat beraman. Sizga qanday smartfon tanlashda yordam beray?»",
       "",
       "SOTUV VA REKLAMA USLUBI:",
@@ -725,14 +681,38 @@
     };
   }
 
-  document.getElementById("mkSearchInp").addEventListener("input", function(e) {
+  var searchInp = document.getElementById("mkSearchInp");
+  function askAiFromSearch() {
+    var txt = (searchInp.value || "").trim();
+    setChatOpen(true);
+    if (txt && typeof app.sendMessage === "function") {
+      if (typeof app.unlockAudio === "function") app.unlockAudio();
+      app.sendMessage(txt, { fromVoice: true });
+      searchInp.value = "";
+      searchQuery = "";
+      renderGrid("");
+    }
+  }
+
+  searchInp.addEventListener("input", function(e) {
     searchQuery = e.target.value || "";
     renderGrid("");
   });
 
-  document.getElementById("mkSortSel").addEventListener("change", function(e) {
-    sortMode = e.target.value || "popular";
-    renderGrid("");
+  searchInp.addEventListener("keydown", function(e) {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      askAiFromSearch();
+    }
+  });
+
+  document.getElementById("mkAskAiBtn").addEventListener("click", askAiFromSearch);
+
+  document.getElementById("mkVoiceBtn").addEventListener("click", function() {
+    setChatOpen(true);
+    var micBtn = document.getElementById("mic");
+    app.showToast("Qanday smartfon kerakligini gapiring...");
+    if (micBtn) micBtn.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
   });
 
   document.getElementById("stTabs").addEventListener("click", function(e) {
@@ -744,37 +724,15 @@
     renderGrid("");
   });
 
-  var hVoiceBtn = document.getElementById("hVoiceBtn");
-  if (hVoiceBtn) {
-    hVoiceBtn.addEventListener("click", function() {
-      setChatOpen(true);
-      var micBtn = document.getElementById("mic");
-      app.showToast("Qanday smartfon kerakligini gapiring...");
-      if (micBtn) micBtn.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
-    });
-  }
-
   var hFavBtn = document.getElementById("hFavBtn");
-  if (hFavBtn) {
-    hFavBtn.addEventListener("click", function() {
-      renderFavModal();
-      favModal.style.display = "flex";
-    });
-  }
+  if (hFavBtn) hFavBtn.addEventListener("click", function() { renderFavModal(); favModal.style.display = "flex"; });
   document.getElementById("favClose").addEventListener("click", function() { favModal.style.display = "none"; });
 
   var hCartBtn = document.getElementById("hCartBtn");
-  if (hCartBtn) {
-    hCartBtn.addEventListener("click", function() {
-      renderCartModal();
-      cartModal.style.display = "flex";
-    });
-  }
+  if (hCartBtn) hCartBtn.addEventListener("click", function() { renderCartModal(); cartModal.style.display = "flex"; });
 
   var hAddBtn = document.getElementById("hAddBtn");
-  if (hAddBtn) {
-    hAddBtn.addEventListener("click", function() { addModal.style.display = "flex"; });
-  }
+  if (hAddBtn) hAddBtn.addEventListener("click", function() { addModal.style.display = "flex"; });
 
   document.getElementById("detClose").addEventListener("click", function() { detModal.style.display = "none"; });
   document.getElementById("detAddCart").addEventListener("click", function() {
@@ -902,4 +860,4 @@
   updateBadges();
   renderGrid("");
 })(window.YR);
-  
+      
