@@ -1,9 +1,10 @@
-const CACHE_NAME = "yordamchi-cache-v7";
+const CACHE_NAME = "yordamchi-cache-v8";
 const ASSETS = [
   "./",
   "./index.html",
   "./fast-tts.js",
-  "./smart-store.js"
+  "./smart-store.js",
+  "./phone-images.js"
 ];
 
 self.addEventListener("install", (event) => {
@@ -30,7 +31,7 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(req.url);
 
-  // Tashqi API so'rovlariga aralashmaydi
+  // Tashqi API va rasm so'rovlariga aralashmaydi
   if (url.origin !== self.location.origin) {
     return;
   }
