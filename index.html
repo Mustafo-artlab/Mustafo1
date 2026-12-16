@@ -1,0 +1,2503 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Yordamchi</title>
+<style id="yr-css-1">
+:root {
+  --bg: #EFECE6;
+  --txt: #1B1A18;
+  --sub: #66625B;
+  --muted: #8A857C;
+  --glass: rgba(255, 255, 255, 0.58);
+  --glass-strong: rgba(255, 255, 255, 0.82);
+  --bdr: rgba(255, 255, 255, 0.88);
+  --sh: 0 8px 30px rgba(45, 40, 32, 0.08);
+  --in: inset 0 1.5px 1px rgba(255, 255, 255, 0.95), inset 0 -1px 2px rgba(0, 0, 0, 0.04);
+  --accent: #0D0D0D;
+  --danger: #B83227;
+  --green: #1B5E40;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  height: 100dvh;
+  width: 100%;
+  background: var(--bg);
+  color: var(--txt);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+
+body::before, body::after {
+  content: '';
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(74px);
+  z-index: 0;
+  pointer-events: none;
+}
+
+body::before {
+  width: 360px;
+  height: 360px;
+  top: -90px;
+  left: -70px;
+  background: radial-gradient(circle, rgba(255, 228, 196, 0.84), rgba(218, 228, 245, 0.45));
+}
+
+body::after {
+  width: 340px;
+  height: 340px;
+  bottom: 20px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(210, 224, 240, 0.78), rgba(242, 226, 205, 0.52));
+}
+
+header, #cc, .iw {
+  position: relative;
+  z-index: 5;
+}
+
+header {
+  background: var(--glass);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--bdr);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03), var(--in);
+  padding: 11px 16px;
+  padding-top: max(11px, env(safe-area-inset-top));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.hl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ib {
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  border: 1px solid var(--bdr);
+  background: rgba(255, 255, 255, 0.66);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04), var(--in);
+  color: var(--txt);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 18px;
+  transition: transform 0.14s ease, background 0.2s;
+  touch-action: manipulation;
+}
+
+.ib:active {
+  transform: scale(0.9);
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  user-select: none;
+  padding: 6px 4px;
+  touch-action: manipulation;
+}
+
+.brand h1 {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  color: var(--txt);
+}
+
+.net-pill {
+  display: none;
+  align-items: center;
+  background: rgba(184, 50, 39, 0.12);
+  color: #9E2A20;
+  border: 1px solid rgba(184, 50, 39, 0.25);
+  border-radius: 12px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.net-pill.off {
+  display: inline-flex;
+}
+
+#ov {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 23, 20, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 40;
+}
+
+#ov.on {
+  display: block;
+}
+
+#sb {
+  position: fixed;
+  top: 0;
+  left: -305px;
+  width: 290px;
+  height: 100dvh;
+  background: rgba(250, 248, 244, 0.95);
+  backdrop-filter: blur(32px) saturate(190%);
+  -webkit-backdrop-filter: blur(32px) saturate(190%);
+  border-right: 1px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 12px 0 40px rgba(35, 30, 22, 0.14), var(--in);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  padding: 16px 14px;
+  padding-top: max(16px, env(safe-area-inset-top));
+  transition: left 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#sb.on {
+  left: 0;
+}
+
+.nc {
+  width: 100%;
+  padding: 12px 15px;
+  border-radius: 16px;
+  border: 1px solid var(--bdr);
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04), var(--in);
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  margin-bottom: 12px;
+  color: var(--txt);
+  touch-action: manipulation;
+}
+
+.nc:active {
+  transform: scale(0.97);
+}
+
+.mem-card {
+  background: rgba(255, 255, 255, 0.76);
+  border: 1px solid var(--bdr);
+  border-radius: 14px;
+  padding: 10px 12px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--sub);
+  line-height: 1.45;
+}
+
+.mem-card strong {
+  color: var(--txt);
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12.5px;
+}
+
+.mem-clear {
+  background: none;
+  border: none;
+  color: #9E2A20;
+  font-size: 11px;
+  cursor: pointer;
+  margin-top: 6px;
+  padding: 2px 0;
+  text-decoration: underline;
+}
+
+.st {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--sub);
+  padding: 0 6px 8px;
+}
+
+#cl {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ci {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: 14px;
+  font-size: 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.ci.act {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--bdr);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+  font-weight: 500;
+}
+
+.ct {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+  padding-right: 8px;
+}
+
+.db {
+  background: none;
+  border: none;
+  color: #8E8980;
+  font-size: 19px;
+  cursor: pointer;
+  padding: 2px 8px;
+  line-height: 1;
+}
+</style>
+<style id="yr-css-2">
+#cc {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mw {
+  display: flex;
+  flex-direction: column;
+  max-width: 90%;
+  animation: fi 0.2s ease-out;
+}
+
+.mw.u {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.mw.a {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+
+@keyframes fi {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.msg {
+  padding: 13px 16px;
+  border-radius: 22px;
+  font-size: 15px;
+  line-height: 1.58;
+  word-wrap: break-word;
+  backdrop-filter: blur(22px) saturate(170%);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  box-shadow: var(--sh), var(--in);
+  width: 100%;
+}
+
+.u .msg {
+  background: rgba(232, 226, 216, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  border-bottom-right-radius: 6px;
+  white-space: pre-wrap;
+}
+
+.a .msg {
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  border-bottom-left-radius: 6px;
+}
+
+.msg pre {
+  background: rgba(20, 19, 18, 0.94);
+  color: #F5F3EE;
+  padding: 10px 12px;
+  border-radius: 12px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.45;
+  margin: 8px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.msg code {
+  background: rgba(27, 26, 24, 0.08);
+  padding: 2px 5px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.msg pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+.msg a {
+  color: #1A5FB4;
+  text-decoration: underline;
+  word-break: break-all;
+}
+
+.acts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding-left: 4px;
+  flex-wrap: wrap;
+}
+
+.ab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 12px;
+  min-width: 30px;
+  height: 28px;
+  padding: 0 8px;
+  font-size: 11px;
+  color: var(--sub);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.18s, color 0.18s;
+  touch-action: manipulation;
+}
+
+.ab:active {
+  transform: scale(0.92);
+  background: rgba(255, 255, 255, 0.98);
+}
+
+.ab.on {
+  background: var(--accent);
+  color: #FFF;
+  border-color: var(--accent);
+}
+
+.ab.loading {
+  opacity: 0.88;
+}
+
+.ab svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.cur::after {
+  content: '|';
+  margin-left: 2px;
+  font-weight: bold;
+  color: var(--sub);
+  animation: bl 0.8s infinite;
+}
+
+@keyframes bl {
+  50% { opacity: 0; }
+}
+
+.st-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--sub);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ai-px {
+  display: grid;
+  grid-template-columns: repeat(3, 4px);
+  grid-template-rows: repeat(3, 4px);
+  gap: 2px;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.ai-px i {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 1.2px;
+  background: #2C2A27;
+  opacity: 0.12;
+  animation: pxGlow 1.35s infinite ease-in-out;
+}
+
+.ai-px i:nth-child(1) { animation-delay: 0s; }
+.ai-px i:nth-child(2) { animation-delay: 0.18s; }
+.ai-px i:nth-child(3) { animation-delay: 0.36s; }
+.ai-px i:nth-child(4) { animation-delay: 0.54s; }
+.ai-px i:nth-child(5) { animation-delay: 0.12s; background: #111; }
+.ai-px i:nth-child(6) { animation-delay: 0.72s; }
+.ai-px i:nth-child(7) { animation-delay: 0.45s; }
+.ai-px i:nth-child(8) { animation-delay: 0.88s; }
+.ai-px i:nth-child(9) { animation-delay: 0.28s; }
+
+@keyframes pxGlow {
+  0%, 100% { opacity: 0.12; transform: scale(0.7); }
+  45% { opacity: 1; transform: scale(1.14); }
+  75% { opacity: 0.22; transform: scale(0.85); }
+}
+
+.globe-spin {
+  width: 18px;
+  height: 18px;
+  color: #2E6B9E;
+  animation: spin 1.6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.78); }
+}
+
+.iw {
+  padding: 8px 12px;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  flex-shrink: 0;
+}
+
+.ibx {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  border-radius: 28px;
+  padding: 6px 6px 6px 16px;
+  box-shadow: 0 10px 30px rgba(40, 35, 28, 0.1), var(--in);
+  min-height: 54px;
+}
+
+textarea {
+  flex: 1;
+  border: none;
+  background: transparent;
+  resize: none;
+  font-size: 16px;
+  line-height: 1.4;
+  max-height: 124px;
+  padding: 8px 0;
+  color: var(--txt);
+  outline: none;
+}
+
+textarea::placeholder {
+  color: var(--muted);
+}
+
+#recBar {
+  display: none;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 4px;
+  gap: 8px;
+  min-height: 40px;
+}
+
+.rec-l {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--danger);
+  flex: 1;
+  overflow: hidden;
+}
+
+.rec-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #D93829;
+  animation: pulse 1s infinite;
+  flex-shrink: 0;
+}
+
+#recT {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* ChatGPT uslubidagi jonli sinxron ovoz to'lqini */
+.vw-bars {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 26px;
+  padding: 0 6px;
+  flex-shrink: 0;
+}
+
+.vw-bars i {
+  display: block;
+  width: 3px;
+  height: 5px;
+  min-height: 4px;
+  max-height: 24px;
+  border-radius: 3px;
+  background: #0D0D0D;
+  transition: height 0.055s linear;
+  will-change: height;
+}
+
+.vw-bars.fallback i {
+  animation: waveIdle 0.85s ease-in-out infinite alternate;
+}
+
+.vw-bars.fallback i:nth-child(2n) { animation-delay: 0.15s; }
+.vw-bars.fallback i:nth-child(3n) { animation-delay: 0.3s; }
+.vw-bars.fallback i:nth-child(4n) { animation-delay: 0.45s; }
+
+@keyframes waveIdle {
+  from { height: 5px; }
+  to { height: 18px; }
+}
+
+.rec-cancel {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--bdr);
+  border-radius: 14px;
+  padding: 6px 11px;
+  font-size: 12px;
+  color: var(--sub);
+  cursor: pointer;
+  touch-action: manipulation;
+  flex-shrink: 0;
+}
+
+.cbtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.18s, opacity 0.18s;
+  touch-action: manipulation;
+}
+
+.cbtn:active {
+  transform: scale(0.88);
+}
+
+#mic {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--txt);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 3px 10px rgba(27, 26, 24, 0.07);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: none;
+}
+
+#mic.rec {
+  background: var(--green);
+  color: #FFF;
+  border-color: var(--green);
+  box-shadow: 0 0 0 5px rgba(27, 94, 64, 0.18), 0 4px 14px rgba(27, 94, 64, 0.32);
+  transform: scale(1.06);
+}
+
+#mic.busy {
+  background: #FFF;
+  color: var(--accent);
+  pointer-events: none;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.dot-ring {
+  position: relative;
+  width: 22px;
+  height: 22px;
+}
+
+.dot-ring span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 3.6px;
+  height: 3.6px;
+  margin: -1.8px 0 0 -1.8px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: dotBlink 0.95s linear infinite;
+}
+
+.dot-ring.sm {
+  width: 14px;
+  height: 14px;
+}
+
+.dot-ring.sm span {
+  width: 2.4px;
+  height: 2.4px;
+  margin: -1.2px 0 0 -1.2px;
+}
+
+.dot-ring span:nth-child(1) { transform: rotate(0deg) translate(8px); animation-delay: 0s; }
+.dot-ring span:nth-child(2) { transform: rotate(45deg) translate(8px); animation-delay: -0.83s; }
+.dot-ring span:nth-child(3) { transform: rotate(90deg) translate(8px); animation-delay: -0.71s; }
+.dot-ring span:nth-child(4) { transform: rotate(135deg) translate(8px); animation-delay: -0.59s; }
+.dot-ring span:nth-child(5) { transform: rotate(180deg) translate(8px); animation-delay: -0.47s; }
+.dot-ring span:nth-child(6) { transform: rotate(225deg) translate(8px); animation-delay: -0.35s; }
+.dot-ring span:nth-child(7) { transform: rotate(270deg) translate(8px); animation-delay: -0.23s; }
+.dot-ring span:nth-child(8) { transform: rotate(315deg) translate(8px); animation-delay: -0.11s; }
+
+.dot-ring.sm span:nth-child(1) { transform: rotate(0deg) translate(5px); }
+.dot-ring.sm span:nth-child(2) { transform: rotate(45deg) translate(5px); }
+.dot-ring.sm span:nth-child(3) { transform: rotate(90deg) translate(5px); }
+.dot-ring.sm span:nth-child(4) { transform: rotate(135deg) translate(5px); }
+.dot-ring.sm span:nth-child(5) { transform: rotate(180deg) translate(5px); }
+.dot-ring.sm span:nth-child(6) { transform: rotate(225deg) translate(5px); }
+.dot-ring.sm span:nth-child(7) { transform: rotate(270deg) translate(5px); }
+.dot-ring.sm span:nth-child(8) { transform: rotate(315deg) translate(5px); }
+
+@keyframes dotBlink {
+  0%, 20% { opacity: 1; }
+  65%, 100% { opacity: 0.14; }
+}
+
+#snd {
+  background: #D4D1CA;
+  color: #FFF;
+  box-shadow: none;
+}
+
+#snd.rdy, #snd.stp {
+  background: var(--accent);
+  color: #FFF;
+  box-shadow: 0 4px 14px rgba(13, 13, 13, 0.24);
+}
+
+#am {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(25, 23, 20, 0.36);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.mc {
+  width: 100%;
+  max-width: 360px;
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: rgba(255, 253, 249, 0.96);
+  border: 1px solid #FFF;
+  border-radius: 26px;
+  padding: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.16);
+}
+
+.mc h2 { font-size: 17px; margin-bottom: 4px; }
+.mc p { font-size: 12.5px; color: var(--sub); margin-bottom: 12px; }
+.lbl { font-size: 11.5px; font-weight: 600; color: var(--sub); margin: 6px 0 4px; display: block; }
+.mc select, .mc input {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: #FFF;
+  font-size: 14px;
+  margin-bottom: 8px;
+  outline: none;
+  font-family: inherit;
+}
+
+.ma { display: flex; gap: 10px; margin-top: 10px; }
+.btn { flex: 1; padding: 12px; border-radius: 14px; border: none; font-size: 14px; font-weight: 500; cursor: pointer; touch-action: manipulation; }
+.bs { background: var(--accent); color: #FFF; }
+.bc { background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(0, 0, 0, 0.12); color: var(--txt); }
+
+.toast {
+  position: fixed;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(13, 13, 13, 0.92);
+  color: #FFF;
+  padding: 8px 16px;
+  border-radius: 18px;
+  font-size: 13px;
+  z-index: 200;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  max-width: 88%;
+  text-align: center;
+}
+
+.toast.on { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="toast" class="toast"></div>
+<audio id="yrPlayer" playsinline preload="auto" style="display:none"></audio>
+<div id="ov"></div>
+
+<aside id="sb">
+  <button type="button" class="nc" id="snc"><span>Yangi chat</span><span>+</span></button>
+  <div class="mem-card">
+    <strong>Shaxsiy xotira</strong>
+    <div id="memPreview">Hozircha ma'lumot yo'q</div>
+    <button type="button" class="mem-clear" id="memClr">Xotirani tozalash</button>
+  </div>
+  <div class="st">Suhbatlar ro'yxati</div>
+  <div id="cl"></div>
+</aside>
+
+<header>
+  <div class="hl">
+    <button type="button" class="ib" id="mb" aria-label="Menyu">&#9776;</button>
+    <div class="brand" id="adm">
+      <h1>Yordamchi</h1>
+      <span id="netPill" class="net-pill">Oflayn</span>
+    </div>
+  </div>
+  <button type="button" class="ib" id="hnc" aria-label="Yangi chat">&#9998;</button>
+</header>
+
+<div id="cc"></div>
+
+<div class="iw">
+  <div class="ibx">
+    <textarea id="inp" rows="1" placeholder="Xabar yozing..."></textarea>
+    <div id="recBar">
+      <div class="rec-l">
+        <span class="rec-dot"></span>
+        <span id="recT">0:00</span>
+        <div class="vw-bars" id="vwBars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <button type="button" class="rec-cancel" id="recX">Bekor</button>
+    </div>
+    <button type="button" class="cbtn" id="mic" aria-label="Ovozli kiritish">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>
+    </button>
+    <button type="button" class="cbtn" id="snd" aria-label="Yuborish">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>
+    </button>
+  </div>
+</div>
+
+<div id="am"><div class="mc">
+  <h2>Yordamchi Sozlamalari</h2>
+  <p>Asosiy: ChatGPT (Matn, Qidiruv, TTS). Mikrofon: Gemini Audio. Zaxira: Groq + Gemini.</p>
+  <label class="lbl">ChatGPT modeli</label>
+  <select id="ms">
+    <option value="gpt-4o-mini">GPT-4o Mini (Eng tezkor)</option>
+    <option value="gpt-4o">GPT-4o (Eng aqlli)</option>
+    <option value="gpt-4.1-mini">GPT-4.1 Mini</option>
+  </select>
+  <label class="lbl">Ovozda o'qish (GPT TTS ovozi)</label>
+  <select id="vs">
+    <option value="nova">Nova (Tabiiy ayol ovozi)</option>
+    <option value="alloy">Alloy (Neytral)</option>
+    <option value="onyx">Onyx (Chuqur erkak ovozi)</option>
+    <option value="echo">Echo (Yumshoq erkak ovozi)</option>
+    <option value="shimmer">Shimmer (Tiniq)</option>
+  </select>
+  <label class="lbl">OpenAI API kalit (yangilash uchun)</label>
+  <input type="password" id="ko" placeholder="sk-proj-...">
+  <label class="lbl">Zaxira Groq API kalit (ixtiyoriy)</label>
+  <input type="password" id="kg" placeholder="gsk_...">
+  <div class="ma">
+    <button type="button" class="btn bc" id="cm">Yopish</button>
+    <button type="button" class="btn bs" id="sa">Saqlash</button>
+  </div>
+</div></div>
+<script id="yr-core">
+window.YR = (function() {
+  var app = {};
+
+  app.IC = {
+    SEND: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="5 12 12 5 19 12"></polyline></svg>',
+    STOP: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="3.5"></rect></svg>',
+    MIC: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="22"></line></svg>',
+    OK: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>',
+    DOTS: '<div class="dot-ring"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>',
+    DOTS_SM: '<div class="dot-ring sm"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>',
+    AI_PX: '<div class="ai-px"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>',
+    GLOBE: '<svg class="globe-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="2" y1="12" x2="22" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>',
+    SPK: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>',
+    SPK_STOP: '<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>',
+    SHARE: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>',
+    COPY: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>',
+    CHECK: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>'
+  };
+
+  app.KEYS = {
+    OPENAI_DEF: [
+      "sk-proj-",
+      "DrrpPFccL9VLlYtcWaB1-Blck_0WT9bARzP-OgVc",
+      "pg9UGQ8IbgkBq9kflUFcCaeEZ-48LC0nyCT3Blbk",
+      "FJXoThYS0p6F3gfSlk2CcX-R7RWJJstw6a2F1FaV",
+      "RjTIkzp0CBU4Bu0lvBFzaYkG_NEVtyT7lNwA"
+    ].join(""),
+    GROQ_DEF: ["gsk", "_z9iSzB2qVGarxpQt", "BEA9WGdyb3FYsBujR", "cOJu4SxMlbSiOohNH3P"].join(""),
+    GEM_LIST: [
+      ["AQ", ".Ab8RN6KjPdaYfCkM", "XLPb_XyV_K7MrEs6n", "R6VM3iOQU9L9Nle-Q"].join(""),
+      ["AQ", ".Ab8RN6K_-VKMbVVv", "CBtUSqv4iW7vXZkjF", "fvn0Dqmobwiee2Vnw"].join(""),
+      ["AQ", ".Ab8RN6LszUZ10t7p", "4S4jNos1srPjIDVn9", "QBjOk2BmDS8fIZgtg"].join(""),
+      ["AQ", ".Ab8RN6KdXFt8bSGe", "64F-p6UgOP3Ld4nE3", "i3GBbaO2UL7FDrb4A"].join(""),
+      ["AQ", ".Ab8RN6I2Gr8qy4Ks", "s_1v700y2N0SEDI_T", "BdVl7GgicPCnw3PxA"].join("")
+    ]
+  };
+  app.gemIdx = Math.floor(Math.random() * app.KEYS.GEM_LIST.length);
+
+  app.el = {
+    cc: document.getElementById("cc"),
+    cl: document.getElementById("cl"),
+    sb: document.getElementById("sb"),
+    ov: document.getElementById("ov"),
+    inp: document.getElementById("inp"),
+    snd: document.getElementById("snd"),
+    mic: document.getElementById("mic"),
+    recBar: document.getElementById("recBar"),
+    recT: document.getElementById("recT"),
+    recX: document.getElementById("recX"),
+    am: document.getElementById("am"),
+    ms: document.getElementById("ms"),
+    vs: document.getElementById("vs"),
+    ko: document.getElementById("ko"),
+    kg: document.getElementById("kg"),
+    toast: document.getElementById("toast"),
+    netPill: document.getElementById("netPill"),
+    memPreview: document.getElementById("memPreview"),
+    memClr: document.getElementById("memClr")
+  };
+
+  app.getStore = function(k, d) {
+    try {
+      var v = localStorage.getItem(k);
+      return v !== null ? v : d;
+    } catch (e) {
+      return d;
+    }
+  };
+
+  app.setStore = function(k, v) {
+    try {
+      localStorage.setItem(k, v);
+    } catch (e) {}
+  };
+
+  app.state = {
+    chats: [],
+    cid: null,
+    gen: false,
+    ac: null,
+    gi: null,
+    statusTimer: null,
+    statusTimer2: null,
+    msgCount: 0,
+    customOpenAI: app.getStore("yr_openai_k", ""),
+    customGroq: app.getStore("yr_groq_k", ""),
+    gptModel: app.getStore("yr_gpt_mod", "gpt-4o-mini"),
+    ttsVoice: app.getStore("yr_gpt_voice", "nova")
+  };
+
+  app.getOpenAIKey = function() {
+    var k = (app.state.customOpenAI || "").trim();
+    if (k && k.indexOf("Sk-") === 0) k = "sk-" + k.slice(3);
+    return k || app.KEYS.OPENAI_DEF;
+  };
+
+  app.getGroqKey = function() {
+    var k = (app.state.customGroq || "").trim();
+    if (k && k.indexOf("Gsk_") === 0) k = "gsk_" + k.slice(4);
+    return k || app.KEYS.GROQ_DEF;
+  };
+
+  try {
+    var parsed = JSON.parse(app.getStore("yr_chats", "[]"));
+    if (Array.isArray(parsed)) {
+      app.state.chats = parsed.filter(function(c) {
+        return c && c.id && Array.isArray(c.m);
+      });
+    }
+  } catch (e) {
+    app.state.chats = [];
+  }
+
+  var MEM_KEY = "yr_owner_memory_v3";
+  var BAD_NAMES = /^(haqimda|yaxshi|yomon|bugun|hozir|sen|siz|bilan|uchun|nima|qanday|qayerda|yordamchi|onlayn|oflayn|senga|menga|ham|kerak|bilasan|kimman|salom|shunday|boshqa)$/i;
+
+  app.loadMemory = function() {
+    try {
+      var d = JSON.parse(app.getStore(MEM_KEY, ""));
+      if (d && typeof d === "object") {
+        if (!Array.isArray(d.notes)) d.notes = [];
+        if (d.name && BAD_NAMES.test(d.name.trim())) {
+          d.name = "";
+          app.setStore(MEM_KEY, JSON.stringify(d));
+        }
+        return d;
+      }
+    } catch (e) {}
+    return { name: "", city: "", age: "", job: "", notes: [] };
+  };
+
+  app.saveMemory = function(m) {
+    app.setStore(MEM_KEY, JSON.stringify(m));
+    if (typeof app.renderMemoryCard === "function") app.renderMemoryCard();
+  };
+
+  app.learnFromUserText = function(txt) {
+    var m = app.loadMemory();
+    var changed = false;
+    var s = String(txt || "").trim();
+
+    var nameMatch = s.match(/(?:mening ismim|ismim)\s+([A-ZА-ЯЎҚҒҲa-zа-яўқғҳ']+)(?:\s|$|,|\.)/i);
+    if (nameMatch && nameMatch[1]) {
+      var cand = nameMatch[1].trim();
+      if (cand.length >= 3 && !BAD_NAMES.test(cand)) {
+        m.name = cand.charAt(0).toUpperCase() + cand.slice(1);
+        changed = true;
+      }
+    }
+
+    var cityMatch = s.match(/([A-ZА-ЯЎҚҒҲa-zа-яўқғҳ'-]+)(?:da|dan)\s+(?:yashayman|turaman)/i);
+    if (cityMatch && cityMatch[1] && cityMatch[1].length >= 3) {
+      m.city = cityMatch[1];
+      changed = true;
+    }
+
+    var ageMatch = s.match(/(\d{2})\s*(?:yoshdaman|yoshda|yosh)/i);
+    if (ageMatch && ageMatch[1]) {
+      m.age = ageMatch[1] + " yosh";
+      changed = true;
+    }
+
+    var jobMatch = s.match(/(?:kasbim|ishim)\s+([A-Za-zА-Яа-яўқғҳ'\s]{3,28}?)(?:$|,|\.)/i);
+    if (jobMatch && jobMatch[1]) {
+      m.job = jobMatch[1].trim();
+      changed = true;
+    }
+
+    var remMatch = s.match(/(?:eslab qol|yodingda tut|saqlab qo'y|unutma)[:\s-]+(.+)/i);
+    if (remMatch && remMatch[1]) {
+      var note = remMatch[1].trim();
+      if (note && m.notes.indexOf(note) === -1) {
+        m.notes.unshift(note);
+        if (m.notes.length > 30) m.notes = m.notes.slice(0, 30);
+        changed = true;
+      }
+    }
+
+    if (changed) app.saveMemory(m);
+    return m;
+  };
+
+  app.getOwnerContextForAI = function() {
+    var m = app.loadMemory();
+    var lines = [];
+    if (m.name) lines.push("Foydalanuvchi ismi: " + m.name);
+    if (m.age) lines.push("Yoshi: " + m.age);
+    if (m.city) lines.push("Yashash joyi: " + m.city);
+    if (m.job) lines.push("Kasbi/faoliyati: " + m.job);
+    if (m.notes && m.notes.length) {
+      lines.push("Eslab qolingan muhim faktlar: " + m.notes.slice(0, 15).join("; "));
+    }
+    var recent = [];
+    for (var i = 0; i < Math.min(6, app.state.chats.length); i++) {
+      var ch = app.state.chats[i];
+      if (ch.id !== app.state.cid && ch.t && ch.t !== "Yangi suhbat") {
+        recent.push(ch.t);
+      }
+    }
+    if (recent.length) {
+      lines.push("Avvalgi suhbatlar mavzulari: " + recent.join(", "));
+    }
+    return lines.join("\n");
+  };
+
+  app.emitAdSignal = function(reason, count) {
+    var payload = {
+      event: "ad_trigger",
+      reason: reason,
+      count: count || app.state.msgCount,
+      ts: Date.now()
+    };
+    try { window.dispatchEvent(new CustomEvent("yordamchi:ad_trigger", { detail: payload })); } catch (e) {}
+    try { if (window.Android && typeof window.Android.onAdTrigger === "function") window.Android.onAdTrigger(JSON.stringify(payload)); } catch (e) {}
+    try { if (window.Android && typeof window.Android.showInterstitial === "function") window.Android.showInterstitial(reason); } catch (e) {}
+    try { if (window.parent && window.parent !== window) window.parent.postMessage(payload, "*"); } catch (e) {}
+  };
+  window.YordamchiAdSignal = app.emitAdSignal;
+
+  var toastTm = null;
+  app.showToast = function(msg) {
+    if (!app.el.toast) return;
+    app.el.toast.textContent = msg;
+    app.el.toast.classList.add("on");
+    clearTimeout(toastTm);
+    toastTm = setTimeout(function() {
+      app.el.toast.classList.remove("on");
+    }, 2200);
+  };
+
+  app.makeAbort = function() {
+    if (typeof AbortController !== "undefined") return new AbortController();
+    return {
+      signal: { aborted: false, addEventListener: function() {}, removeEventListener: function() {} },
+      abort: function() { this.signal.aborted = true; }
+    };
+  };
+
+  app.esc = function(s) {
+    return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  };
+
+  app.md = function(t) {
+    var s = app.esc(t);
+    s = s.replace(/```([a-zA-Z0-9_-]*)\n?([\s\S]*?)```/g, function(_, lang, code) {
+      return "<pre><code>" + code.replace(/^\n+|\n+$/g, "") + "</code></pre>";
+    });
+    s = s.replace(/`([^`\n]+)`/g, "<code>$1</code>");
+    s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+    s = s.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/^###\s+(.+)$/gm, "<strong>$1</strong>");
+    s = s.replace(/^##\s+(.+)$/gm, "<strong>$1</strong>");
+    s = s.replace(/\n/g, "<br>");
+    return s;
+  };
+
+  app.copyText = function(txt, btn, origHtml) {
+    var done = function() {
+      btn.innerHTML = app.IC.CHECK;
+      app.showToast("Nusxalandi");
+      setTimeout(function() { btn.innerHTML = origHtml; }, 1300);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done).catch(function() {
+        app.fallbackCopy(txt, done);
+      });
+    } else {
+      app.fallbackCopy(txt, done);
+    }
+  };
+
+  app.fallbackCopy = function(txt, done) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = txt;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      if (done) done();
+    } catch (e) {}
+  };
+
+  app.shareText = function(txt, btn) {
+    if (navigator.share) {
+      navigator.share({ title: "Yordamchi", text: txt }).catch(function() {});
+    } else {
+      app.copyText(txt, btn, app.IC.SHARE);
+    }
+  };
+
+  return app;
+})();
+</script>
+<script id="yr-ui">
+(function(app) {
+  if (!app) return;
+
+  app.sc = function(force) {
+    var c = app.el.cc;
+    if (force || (c.scrollHeight - c.scrollTop - c.clientHeight) < 130) {
+      c.scrollTop = c.scrollHeight;
+    }
+  };
+
+  app.syncNetBadge = function() {
+    if (!app.el.netPill) return;
+    app.el.netPill.classList.toggle("off", navigator.onLine === false);
+  };
+
+  app.renderMemoryCard = function() {
+    if (!app.el.memPreview) return;
+    var m = app.loadMemory();
+    var parts = [];
+    if (m.name) parts.push("Ism: " + m.name);
+    if (m.age) parts.push(m.age);
+    if (m.city) parts.push(m.city);
+    if (m.job) parts.push(m.job);
+    if (m.notes && m.notes.length) parts.push(m.notes.length + " ta eslatma");
+    app.el.memPreview.textContent = parts.length ? parts.join(" • ") : "Hozircha ma'lumot yo'q";
+  };
+
+  app.syncSendBtn = function() {
+    if (app.state.gen) {
+      app.el.snd.innerHTML = app.IC.STOP;
+      app.el.snd.classList.remove("rdy");
+      app.el.snd.classList.add("stp");
+    } else {
+      var hasTxt = app.el.inp.value.trim().length > 0;
+      app.el.snd.innerHTML = app.IC.SEND;
+      app.el.snd.classList.remove("stp");
+      app.el.snd.classList.toggle("rdy", hasTxt);
+    }
+  };
+
+  app.resizeInp = function() {
+    var i = app.el.inp;
+    i.style.height = "auto";
+    i.style.height = Math.min(i.scrollHeight, 124) + "px";
+    app.syncSendBtn();
+  };
+
+  app.setBtn = function(isGen) {
+    app.state.gen = isGen;
+    app.syncSendBtn();
+  };
+
+  app.oSb = function() {
+    app.renderMemoryCard();
+    app.el.sb.classList.add("on");
+    app.el.ov.classList.add("on");
+  };
+
+  app.cSb = function() {
+    app.el.sb.classList.remove("on");
+    app.el.ov.classList.remove("on");
+  };
+
+  app.findChat = function(id) {
+    for (var i = 0; i < app.state.chats.length; i++) {
+      if (app.state.chats[i].id === id) return app.state.chats[i];
+    }
+    return null;
+  };
+
+  app.addActions = function(w, txt) {
+    var bar = document.createElement("div");
+    bar.className = "acts";
+
+    var bSpk = document.createElement("button");
+    bSpk.type = "button";
+    bSpk.className = "ab";
+    bSpk.title = "Ovozda o'qish";
+    bSpk.innerHTML = app.IC.SPK;
+    bSpk.addEventListener("click", function() {
+      if (typeof app.speakText === "function") app.speakText(txt, bSpk);
+    });
+
+    var bShr = document.createElement("button");
+    bShr.type = "button";
+    bShr.className = "ab";
+    bShr.title = "Ulashish";
+    bShr.innerHTML = app.IC.SHARE;
+    bShr.addEventListener("click", function() {
+      app.shareText(txt, bShr);
+    });
+
+    var bCp = document.createElement("button");
+    bCp.type = "button";
+    bCp.className = "ab";
+    bCp.title = "Nusxalash";
+    bCp.innerHTML = app.IC.COPY;
+    bCp.addEventListener("click", function() {
+      app.copyText(txt, bCp, app.IC.COPY);
+    });
+
+    bar.appendChild(bSpk);
+    bar.appendChild(bShr);
+    bar.appendChild(bCp);
+    w.appendChild(bar);
+  };
+
+  app.mkEl = function(role, txt, withActs) {
+    var w = document.createElement("div");
+    w.className = "mw " + (role === "user" ? "u" : "a");
+    var b = document.createElement("div");
+    b.className = "msg";
+    if (role === "user") b.textContent = txt;
+    else b.innerHTML = app.md(txt);
+    w.appendChild(b);
+    if (role !== "user" && withActs && txt) app.addActions(w, txt);
+    return { w: w, b: b };
+  };
+
+  app.sysNotice = function(txt) {
+    app.el.cc.appendChild(app.mkEl("ai", txt, false).w);
+    app.sc(true);
+  };
+
+  app.clearStatusTimers = function() {
+    clearTimeout(app.state.statusTimer);
+    clearTimeout(app.state.statusTimer2);
+  };
+
+  app.setWaitStatus = function(el, isSearch) {
+    app.clearStatusTimers();
+    if (isSearch) {
+      el.innerHTML = '<span class="st-box">' + app.IC.GLOBE + '<span>Qidirilmoqda...</span></span>';
+      app.state.statusTimer = setTimeout(function() {
+        if (app.state.gen) {
+          el.innerHTML = '<span class="st-box">' + app.IC.GLOBE + "<span>Ma'lumotlar tahlil qilinmoqda...</span></span>";
+        }
+      }, 2400);
+    } else {
+      el.innerHTML = '<span class="st-box">' + app.IC.AI_PX + "<span>O'ylanmoqda...</span></span>";
+      app.state.statusTimer = setTimeout(function() {
+        if (app.state.gen) {
+          el.innerHTML = '<span class="st-box">' + app.IC.AI_PX + '<span>Vazifa bajarilmoqda...</span></span>';
+        }
+      }, 1700);
+      app.state.statusTimer2 = setTimeout(function() {
+        if (app.state.gen) {
+          el.innerHTML = '<span class="st-box">' + app.IC.AI_PX + '<span>Javob tayyorlanmoqda...</span></span>';
+        }
+      }, 4200);
+    }
+  };
+
+  app.typeW = function(el, txt, isHtml) {
+    clearInterval(app.state.gi);
+    app.clearStatusTimers();
+    return new Promise(function(res) {
+      el.textContent = "";
+      el.classList.add("cur");
+      var i = 0;
+      app.state.gi = setInterval(function() {
+        if (app.state.ac && app.state.ac.signal && app.state.ac.signal.aborted) {
+          clearInterval(app.state.gi);
+          el.classList.remove("cur");
+          res();
+          return;
+        }
+        i += 8;
+        var sub = txt.slice(0, i);
+        if (isHtml) el.innerHTML = app.md(sub);
+        else el.textContent = sub;
+        app.sc(false);
+        if (i >= txt.length) {
+          clearInterval(app.state.gi);
+          el.classList.remove("cur");
+          res();
+        }
+      }, 11);
+    });
+  };
+
+  app.save = function() {
+    app.setStore("yr_chats", JSON.stringify(app.state.chats));
+    app.rList();
+  };
+
+  app.rList = function() {
+    app.el.cl.innerHTML = "";
+    app.state.chats.forEach(function(c) {
+      var d = document.createElement("div");
+      d.className = "ci" + (c.id === app.state.cid ? " act" : "");
+      d.addEventListener("click", function() {
+        if (typeof app.stopSpeak === "function") app.stopSpeak();
+        if (app.state.gen && app.state.ac) app.state.ac.abort();
+        app.state.cid = c.id;
+        app.rList();
+        app.rMsg();
+        app.cSb();
+      });
+
+      var sp = document.createElement("span");
+      sp.className = "ct";
+      sp.textContent = c.t || "Suhbat";
+
+      var db = document.createElement("button");
+      db.type = "button";
+      db.className = "db";
+      db.innerHTML = "&times;";
+      db.addEventListener("click", function(e) {
+        app.delChat(c.id, e);
+      });
+
+      d.appendChild(sp);
+      d.appendChild(db);
+      app.el.cl.appendChild(d);
+    });
+  };
+
+  app.rMsg = function() {
+    clearInterval(app.state.gi);
+    app.el.cc.innerHTML = "";
+    var c = app.findChat(app.state.cid);
+    if (!c || !c.m.length) {
+      var m = app.loadMemory();
+      var greet = (m.name ? "Assalomu alaykum, **" + m.name + "**! " : "Assalomu alaykum! ") +
+        "Men **Yordamchi** — **Mustafo Art Lab** studiyasi tomonidan O'zbekistonliklar uchun yaratilganman. Bugun sizga nimada yordam beray?";
+      app.el.cc.appendChild(app.mkEl("ai", greet, false).w);
+      return;
+    }
+    c.m.forEach(function(m) {
+      app.el.cc.appendChild(app.mkEl(m.r, m.t, m.r !== "user").w);
+    });
+    app.sc(true);
+  };
+
+  app.newChat = function() {
+    if (typeof app.stopSpeak === "function") app.stopSpeak();
+    if (app.state.gen && app.state.ac) app.state.ac.abort();
+    clearInterval(app.state.gi);
+    app.clearStatusTimers();
+    var cur = app.findChat(app.state.cid);
+    if (cur && cur.m.length === 0) {
+      app.cSb();
+      return;
+    }
+    app.state.cid = "c_" + Date.now();
+    app.state.chats.unshift({ id: app.state.cid, t: "Yangi suhbat", m: [] });
+    app.save();
+    app.rMsg();
+    app.cSb();
+    app.emitAdSignal("new_chat", app.state.msgCount);
+  };
+
+  app.delChat = function(id, e) {
+    e.stopPropagation();
+    if (typeof app.stopSpeak === "function") app.stopSpeak();
+    if (app.state.gen && app.state.cid === id && app.state.ac) app.state.ac.abort();
+    app.state.chats = app.state.chats.filter(function(c) {
+      return c.id !== id;
+    });
+    if (app.state.cid === id) {
+      if (app.state.chats.length) app.state.cid = app.state.chats[0].id;
+      else {
+        app.newChat();
+        return;
+      }
+    }
+    app.save();
+    app.rMsg();
+  };
+
+  document.getElementById("mb").addEventListener("click", app.oSb);
+  app.el.ov.addEventListener("click", app.cSb);
+  document.getElementById("snc").addEventListener("click", app.newChat);
+  document.getElementById("hnc").addEventListener("click", app.newChat);
+  app.el.inp.addEventListener("input", app.resizeInp);
+
+  if (app.el.memClr) {
+    app.el.memClr.addEventListener("click", function() {
+      app.saveMemory({ name: "", city: "", age: "", job: "", notes: [] });
+      app.rMsg();
+      app.showToast("Shaxsiy xotira tozalandi");
+    });
+  }
+
+  var tc = 0, tt = null;
+  document.getElementById("adm").addEventListener("click", function() {
+    tc++;
+    clearTimeout(tt);
+    tt = setTimeout(function() { tc = 0; }, 1600);
+    if (tc >= 10) {
+      tc = 0;
+      app.el.ms.value = app.state.gptModel;
+      app.el.vs.value = app.state.ttsVoice;
+      app.el.ko.value = app.state.customOpenAI;
+      app.el.kg.value = app.state.customGroq;
+      app.el.am.style.display = "flex";
+    }
+  });
+
+  document.getElementById("cm").addEventListener("click", function() {
+    app.el.am.style.display = "none";
+  });
+
+  document.getElementById("sa").addEventListener("click", function() {
+    app.state.gptModel = app.el.ms.value;
+    app.state.ttsVoice = app.el.vs.value;
+    app.state.customOpenAI = app.el.ko.value.trim();
+    app.state.customGroq = app.el.kg.value.trim();
+    app.setStore("yr_gpt_mod", app.state.gptModel);
+    app.setStore("yr_gpt_voice", app.state.ttsVoice);
+    app.setStore("yr_openai_k", app.state.customOpenAI);
+    app.setStore("yr_groq_k", app.state.customGroq);
+    app.el.am.style.display = "none";
+    app.showToast("Sozlamalar saqlandi");
+  });
+
+  window.addEventListener("online", function() {
+    app.syncNetBadge();
+    app.showToast("Internet ulandi");
+  });
+  window.addEventListener("offline", function() {
+    app.syncNetBadge();
+    app.showToast("Oflayn — eski chatlarni bemalol o'qishingiz mumkin");
+  });
+
+  app.syncNetBadge();
+  app.renderMemoryCard();
+  app.syncSendBtn();
+  if (!app.state.chats.length) app.newChat();
+  else {
+    app.state.cid = app.state.chats[0].id;
+    app.rList();
+    app.rMsg();
+  }
+})(window.YR);
+</script>
+<script id="yr-audio-tts">
+(function(app) {
+  if (!app) return;
+
+  var player = document.getElementById("yrPlayer") || new Audio();
+  var SILENT_WAV = "data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA";
+  var audioUnlocked = false;
+  var activeSpkBtn = null;
+  var currentAudioUrl = null;
+  var ttsAbort = null;
+  var speakToken = 0;
+  var speakState = "idle";
+  var speakTextKey = "";
+
+  app.unlockAudio = function() {
+    if (audioUnlocked) return;
+    if (speakState === "playing") {
+      audioUnlocked = true;
+      return;
+    }
+    try {
+      player.muted = true;
+      player.src = SILENT_WAV;
+      var p = player.play();
+      if (p && p.then) {
+        p.then(function() {
+          player.pause();
+          player.currentTime = 0;
+          player.muted = false;
+          audioUnlocked = true;
+        }).catch(function() {
+          player.muted = false;
+        });
+      } else {
+        player.muted = false;
+        audioUnlocked = true;
+      }
+    } catch (e) {
+      player.muted = false;
+    }
+  };
+
+  function setupMediaSession(state) {
+    if (!("mediaSession" in navigator)) return;
+    try {
+      if (state === "playing" || state === "paused") {
+        if (typeof MediaMetadata !== "undefined") {
+          navigator.mediaSession.metadata = new MediaMetadata({
+            title: "Yordamchi",
+            artist: "Mustafo Art Lab",
+            album: "Ovozli javob"
+          });
+        }
+        navigator.mediaSession.playbackState = state;
+        navigator.mediaSession.setActionHandler("play", function() {
+          player.play().catch(function() {});
+          navigator.mediaSession.playbackState = "playing";
+        });
+        navigator.mediaSession.setActionHandler("pause", function() {
+          player.pause();
+          navigator.mediaSession.playbackState = "paused";
+        });
+        navigator.mediaSession.setActionHandler("stop", function() {
+          app.stopSpeak();
+        });
+      } else {
+        navigator.mediaSession.playbackState = "none";
+      }
+    } catch (e) {}
+  }
+
+  app.stopSpeak = function() {
+    speakToken++;
+    speakState = "idle";
+    speakTextKey = "";
+    if (ttsAbort) {
+      try { ttsAbort.abort(); } catch (e) {}
+      ttsAbort = null;
+    }
+    try {
+      player.pause();
+      player.currentTime = 0;
+    } catch (e) {}
+    if (currentAudioUrl) {
+      try { URL.revokeObjectURL(currentAudioUrl); } catch (e) {}
+      currentAudioUrl = null;
+    }
+    if (activeSpkBtn) {
+      activeSpkBtn.classList.remove("on", "loading");
+      activeSpkBtn.innerHTML = app.IC.SPK;
+      activeSpkBtn = null;
+    }
+    setupMediaSession("none");
+  };
+
+  app.bindSpeakBtn = function(btn, txt) {
+    if (!btn || !txt) return;
+    if (speakState === "idle" || speakTextKey !== txt) return;
+    activeSpkBtn = btn;
+    if (speakState === "loading") {
+      btn.classList.add("loading");
+      btn.innerHTML = app.IC.DOTS_SM;
+    } else if (speakState === "playing") {
+      btn.classList.remove("loading");
+      btn.classList.add("on");
+      btn.innerHTML = app.IC.SPK_STOP;
+    }
+  };
+
+  function base64ToBytes(b64) {
+    var bin = atob(b64);
+    var len = bin.length;
+    var bytes = new Uint8Array(len);
+    for (var i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    return bytes;
+  }
+
+  function pcm16ToWavBlob(pcmBytes, sampleRate) {
+    var sr = sampleRate || 24000;
+    var buf = new ArrayBuffer(44 + pcmBytes.length);
+    var v = new DataView(buf);
+    function ws(off, str) {
+      for (var i = 0; i < str.length; i++) v.setUint8(off + i, str.charCodeAt(i));
+    }
+    ws(0, "RIFF");
+    v.setUint32(4, 36 + pcmBytes.length, true);
+    ws(8, "WAVE");
+    ws(12, "fmt ");
+    v.setUint32(16, 16, true);
+    v.setUint16(20, 1, true);
+    v.setUint16(22, 1, true);
+    v.setUint32(24, sr, true);
+    v.setUint32(28, sr * 2, true);
+    v.setUint16(32, 2, true);
+    v.setUint16(34, 16, true);
+    ws(36, "data");
+    v.setUint32(40, pcmBytes.length, true);
+    new Uint8Array(buf, 44).set(pcmBytes);
+    return new Blob([buf], { type: "audio/wav" });
+  }
+
+  function requestOpenAITTS(cleanText, sig) {
+    var models = ["gpt-4o-mini-tts", "tts-1"];
+    var idx = 0, lastErr = null;
+    function step() {
+      if (sig && sig.aborted) return Promise.reject(new Error("Bekor qilindi"));
+      if (idx >= models.length) return Promise.reject(lastErr || new Error("GPT TTS vaqtincha band"));
+      var curM = models[idx++];
+      var bodyObj = {
+        model: curM,
+        voice: app.state.ttsVoice || "nova",
+        input: cleanText.slice(0, 3000),
+        response_format: "mp3"
+      };
+      if (curM === "gpt-4o-mini-tts") {
+        bodyObj.instructions = "Read clearly and naturally in the exact language written (Uzbek, Russian, or English).";
+      }
+      var opts = {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + app.getOpenAIKey()
+        },
+        body: JSON.stringify(bodyObj)
+      };
+      if (typeof AbortController !== "undefined" && sig) opts.signal = sig;
+
+      return fetch("https://api.openai.com/v1/audio/speech", opts)
+        .then(function(res) {
+          if (!res.ok) {
+            return res.json().catch(function() { return {}; }).then(function(d) {
+              var err = new Error((d.error && d.error.message) || ("HTTP " + res.status));
+              err.status = res.status;
+              throw err;
+            });
+          }
+          return res.blob();
+        })
+        .catch(function(e) {
+          if (sig && sig.aborted) throw e;
+          lastErr = e;
+          return step();
+        });
+    }
+    return step();
+  }
+
+  function requestGeminiTTSBackup(cleanText, sig) {
+    var keys = app.KEYS.GEM_LIST;
+    var tries = [];
+    for (var k = 0; k < keys.length; k++) tries.push((app.gemIdx + k) % keys.length);
+    var idx = 0;
+    function step() {
+      if (sig && sig.aborted) return Promise.reject(new Error("Bekor qilindi"));
+      if (idx >= tries.length) return Promise.reject(new Error("Ovoz serverlari band"));
+      var kIdx = tries[idx++];
+      var opts = {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": keys[kIdx] },
+        body: JSON.stringify({
+          contents: [{
+            role: "user",
+            parts: [{ text: "Quyidagi matnni qaysi tilda yozilgan bo'lsa o'sha tilda tabiiy o'qib ber:\n\n" + cleanText.slice(0, 1200) }]
+          }],
+          generationConfig: {
+            responseModalities: ["AUDIO"],
+            speechConfig: {
+              voiceConfig: {
+                prebuiltVoiceConfig: { voiceName: "Aoede" }
+              }
+            }
+          }
+        })
+      };
+      if (typeof AbortController !== "undefined" && sig) opts.signal = sig;
+
+      return fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent", opts)
+        .then(function(r) { return r.json().catch(function() { return {}; }).then(function(d) { return { ok: r.ok, d: d }; }); })
+        .then(function(res) {
+          if (!res.ok) return step();
+          var parts = (res.d.candidates && res.d.candidates[0] && res.d.candidates[0].content && res.d.candidates[0].content.parts) || [];
+          var audioPart = null;
+          for (var i = 0; i < parts.length; i++) {
+            var idata = parts[i].inlineData || parts[i].inline_data;
+            if (idata && idata.data) { audioPart = idata; break; }
+          }
+          if (!audioPart) return step();
+          app.gemIdx = (kIdx + 1) % keys.length;
+          var mime = audioPart.mimeType || audioPart.mime_type || "audio/L16;rate=24000";
+          var bytes = base64ToBytes(audioPart.data);
+          if (mime.toLowerCase().indexOf("pcm") !== -1 || mime.toLowerCase().indexOf("l16") !== -1) {
+            var mRate = mime.match(/rate=(\d+)/i);
+            return pcm16ToWavBlob(bytes, mRate ? parseInt(mRate[1], 10) : 24000);
+          }
+          return new Blob([bytes], { type: mime });
+        })
+        .catch(function(e) { if (sig && sig.aborted) throw e; return step(); });
+    }
+    return step();
+  }
+
+  app.speakText = function(txt, btn) {
+    if (btn && activeSpkBtn === btn) {
+      app.stopSpeak();
+      return;
+    }
+    app.stopSpeak();
+    if (navigator.onLine === false) {
+      app.showToast("Ovozda o'qish uchun internet kerak");
+      return;
+    }
+    var clean = String(txt || "")
+      .replace(/```[\s\S]*?```/g, " ")
+      .replace(/[*_`#•]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    if (!clean) return;
+
+    if (btn) app.unlockAudio();
+
+    var myToken = ++speakToken;
+    speakState = "loading";
+    speakTextKey = txt;
+    activeSpkBtn = btn || null;
+    if (activeSpkBtn) {
+      activeSpkBtn.classList.add("loading");
+      activeSpkBtn.innerHTML = app.IC.DOTS_SM;
+    }
+    ttsAbort = app.makeAbort();
+
+    requestOpenAITTS(clean, ttsAbort.signal)
+      .catch(function(e) {
+        if (ttsAbort && ttsAbort.signal.aborted) throw e;
+        return requestGeminiTTSBackup(clean, ttsAbort.signal);
+      })
+      .then(function(blob) {
+        if (myToken !== speakToken) return;
+        currentAudioUrl = URL.createObjectURL(blob);
+        player.muted = false;
+        player.src = currentAudioUrl;
+        speakState = "playing";
+        if (activeSpkBtn) {
+          activeSpkBtn.classList.remove("loading");
+          activeSpkBtn.classList.add("on");
+          activeSpkBtn.innerHTML = app.IC.SPK_STOP;
+        }
+        setupMediaSession("playing");
+        player.onended = function() {
+          if (myToken === speakToken) app.stopSpeak();
+        };
+        player.onerror = function() {
+          if (myToken === speakToken) {
+            app.stopSpeak();
+            app.showToast("Audio ijro etilmadi");
+          }
+        };
+        player.play().catch(function() {
+          if (myToken === speakToken) {
+            app.stopSpeak();
+            app.showToast("Ovozni tinglash uchun karnay tugmasini bosing");
+          }
+        });
+      })
+      .catch(function(e) {
+        if (myToken === speakToken) {
+          app.stopSpeak();
+          app.showToast("Ovoz xatosi: " + e.message);
+        }
+      });
+  };
+})(window.YR);
+</script>
+<script id="yr-audio-mic">
+(function(app) {
+  if (!app) return;
+
+  var vwWrap = document.getElementById("vwBars");
+  var vwItems = vwWrap ? Array.prototype.slice.call(vwWrap.querySelectorAll("i")) : [];
+  var audioCtx = null, analyser = null, waveRaf = null;
+  var BAR_WEIGHTS = [0.55, 0.72, 0.9, 1.05, 1.18, 1.05, 0.9, 0.72, 0.55];
+  var BAR_BINS = [1, 2, 3, 4, 5, 6, 8, 10, 12];
+
+  function startWaveform(stream) {
+    stopWaveform();
+    if (!vwWrap || !vwItems.length) return;
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC || !stream) {
+      vwWrap.classList.add("fallback");
+      return;
+    }
+    try {
+      audioCtx = new AC();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      analyser = audioCtx.createAnalyser();
+      analyser.fftSize = 64;
+      analyser.smoothingTimeConstant = 0.62;
+      var src = audioCtx.createMediaStreamSource(stream);
+      src.connect(analyser);
+      var data = new Uint8Array(analyser.frequencyBinCount);
+
+      function draw() {
+        waveRaf = requestAnimationFrame(draw);
+        analyser.getByteFrequencyData(data);
+        var avg = 0;
+        for (var a = 1; a <= 12 && a < data.length; a++) avg += data[a];
+        avg = avg / 12;
+
+        for (var i = 0; i < vwItems.length; i++) {
+          var binIdx = Math.min(BAR_BINS[i] || 2, data.length - 1);
+          var raw = (data[binIdx] * 0.7 + avg * 0.3) / 255;
+          var boosted = Math.min(1, Math.pow(raw * 1.45, 0.85));
+          var h = 4 + Math.round(boosted * 20 * (BAR_WEIGHTS[i] || 1));
+          if (h > 24) h = 24;
+          vwItems[i].style.height = h + "px";
+        }
+      }
+      draw();
+    } catch (e) {
+      vwWrap.classList.add("fallback");
+    }
+  }
+
+  function stopWaveform() {
+    if (waveRaf) {
+      cancelAnimationFrame(waveRaf);
+      waveRaf = null;
+    }
+    if (audioCtx) {
+      try { audioCtx.close(); } catch (e) {}
+      audioCtx = null;
+      analyser = null;
+    }
+    if (vwWrap) vwWrap.classList.remove("fallback");
+    for (var i = 0; i < vwItems.length; i++) {
+      vwItems[i].style.height = "5px";
+    }
+  }
+
+  var mediaRec = null, audioChunks = [], recTimer = null, recSec = 0;
+  var recCanceled = false, srObj = null;
+  var micMode = "idle";
+  var isPointerDown = false, pressDownTime = 0;
+
+  function resetRecUI() {
+    micMode = "idle";
+    isPointerDown = false;
+    clearInterval(recTimer);
+    stopWaveform();
+    app.el.recBar.style.display = "none";
+    app.el.inp.style.display = "block";
+    app.el.snd.style.display = "flex";
+    app.el.mic.classList.remove("rec", "busy");
+    app.el.mic.innerHTML = app.IC.MIC;
+    app.el.inp.placeholder = "Xabar yozing...";
+    app.syncSendBtn();
+  }
+
+  function pickAudioMime() {
+    if (typeof MediaRecorder === "undefined" || !MediaRecorder.isTypeSupported) return "";
+    var types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"];
+    for (var i = 0; i < types.length; i++) {
+      if (MediaRecorder.isTypeSupported(types[i])) return types[i];
+    }
+    return "";
+  }
+
+  function transcribeGemini(blob) {
+    return new Promise(function(resolve, reject) {
+      var rd = new FileReader();
+      rd.onerror = function() { reject(new Error("Audio faylni o'qib bo'lmadi.")); };
+      rd.onloadend = function() {
+        var resStr = String(rd.result || "");
+        var base64 = resStr.indexOf(",") > -1 ? resStr.split(",")[1] : "";
+        if (!base64) { reject(new Error("Ovoz bo'sh chiqdi.")); return; }
+        var mime = (blob.type || "audio/webm").split(";")[0];
+        var models = ["gemini-2.5-flash", "gemini-3.5-flash-lite"];
+        var keys = app.KEYS.GEM_LIST;
+        var prompt = "Ushbu audiodagi nutqni so'zma-so'z, to'g'ri imlo va tinish belgilari bilan matnga aylantir. Qaysi tilda (o'zbek, rus, ingliz) gapirilgan bo'lsa, o'sha tilda faqat aytilgan gapning o'zini yoz.";
+        var tries = [];
+        for (var m = 0; m < models.length; m++) {
+          for (var k = 0; k < keys.length; k++) {
+            tries.push({ m: models[m], idx: (app.gemIdx + k) % keys.length });
+          }
+        }
+        var idx = 0;
+        function nextTry() {
+          if (idx >= tries.length) {
+            reject(new Error("Gemini orqali ovozni matnga o'girib bo'lmadi."));
+            return;
+          }
+          var cur = tries[idx++];
+          fetch("https://generativelanguage.googleapis.com/v1beta/models/" + cur.m + ":generateContent", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", "x-goog-api-key": keys[cur.idx] },
+            body: JSON.stringify({
+              contents: [{
+                role: "user",
+                parts: [{ text: prompt }, { inline_data: { mime_type: mime, data: base64 } }]
+              }]
+            })
+          })
+          .then(function(r) { return r.json().catch(function() { return {}; }).then(function(d) { return { ok: r.ok, d: d }; }); })
+          .then(function(res) {
+            if (!res.ok) { nextTry(); return; }
+            app.gemIdx = (cur.idx + 1) % keys.length;
+            var parts = (res.d.candidates && res.d.candidates[0] && res.d.candidates[0].content && res.d.candidates[0].content.parts) || [];
+            resolve(parts.map(function(p) { return p.text || ""; }).join("").trim());
+          })
+          .catch(function() { nextTry(); });
+        }
+        nextTry();
+      };
+      rd.readAsDataURL(blob);
+    });
+  }
+
+  function deliverVoiceTranscript(text) {
+    resetRecUI();
+    var clean = String(text || "").trim();
+    if (!clean) {
+      app.showToast("Ovoz eshitilmadi");
+      return;
+    }
+    if (typeof app.sendMessage === "function") {
+      app.sendMessage(clean, { fromVoice: true });
+    } else {
+      app.el.inp.value = clean;
+      app.resizeInp();
+    }
+  }
+
+  function startFallbackSpeech() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      resetRecUI();
+      app.sysNotice("Mikrofon ushbu oynada cheklangan. Chrome brauzerida oching.");
+      return;
+    }
+    try {
+      srObj = new SR();
+      srObj.lang = "uz-UZ";
+      srObj.interimResults = false;
+      srObj.onstart = function() {
+        micMode = "recording";
+        recSec = 0;
+        app.el.recT.textContent = "0:00";
+        app.el.inp.style.display = "none";
+        app.el.snd.style.display = "none";
+        app.el.recBar.style.display = "flex";
+        app.el.mic.classList.add("rec");
+        app.el.mic.innerHTML = app.IC.OK;
+        startWaveform(null);
+        recTimer = setInterval(function() {
+          recSec++;
+          app.el.recT.textContent = Math.floor(recSec / 60) + ":" + (recSec % 60 < 10 ? "0" : "") + (recSec % 60);
+        }, 1000);
+      };
+      srObj.onresult = function(e) {
+        var t = (e.results && e.results[0] && e.results[0][0] && e.results[0][0].transcript) || "";
+        if (t && !recCanceled) deliverVoiceTranscript(t);
+      };
+      srObj.onerror = function() {
+        resetRecUI();
+        app.sysNotice("Mikrofonga ruxsat berilmadi.");
+      };
+      srObj.onend = function() {
+        if (micMode === "recording") resetRecUI();
+        srObj = null;
+      };
+      srObj.start();
+    } catch (e) {
+      resetRecUI();
+    }
+  }
+
+  function startRec() {
+    if (app.state.gen) return;
+    if (navigator.onLine === false) {
+      app.showToast("Ovozli kiritish uchun internet kerak");
+      return;
+    }
+    app.stopSpeak();
+    micMode = "starting";
+    recCanceled = false;
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
+      startFallbackSpeech();
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream) {
+      audioChunks = [];
+      var mime = pickAudioMime();
+      mediaRec = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream);
+      mediaRec.ondataavailable = function(e) {
+        if (e.data && e.data.size > 0) audioChunks.push(e.data);
+      };
+      mediaRec.onstop = function() {
+        stopWaveform();
+        try { stream.getTracks().forEach(function(tr) { tr.stop(); }); } catch (e) {}
+        if (recCanceled || !audioChunks.length) {
+          resetRecUI();
+          return;
+        }
+        micMode = "busy";
+        app.el.recBar.style.display = "none";
+        app.el.inp.style.display = "block";
+        app.el.inp.placeholder = "Matnga aylantirilmoqda...";
+        app.el.mic.classList.remove("rec");
+        app.el.mic.classList.add("busy");
+        app.el.mic.innerHTML = app.IC.DOTS;
+
+        var blob = new Blob(audioChunks, { type: mediaRec.mimeType || mime || "audio/webm" });
+        transcribeGemini(blob)
+          .then(deliverVoiceTranscript)
+          .catch(function(err) {
+            resetRecUI();
+            app.sysNotice(err.message);
+          });
+      };
+
+      mediaRec.start();
+      micMode = "recording";
+      recSec = 0;
+      app.el.recT.textContent = "0:00";
+      app.el.inp.style.display = "none";
+      app.el.snd.style.display = "none";
+      app.el.recBar.style.display = "flex";
+      app.el.mic.classList.add("rec");
+      app.el.mic.innerHTML = app.IC.OK;
+      startWaveform(stream);
+
+      recTimer = setInterval(function() {
+        recSec++;
+        app.el.recT.textContent = Math.floor(recSec / 60) + ":" + (recSec % 60 < 10 ? "0" : "") + (recSec % 60);
+        if (recSec >= 60) stopRec(false);
+      }, 1000);
+    }).catch(function() {
+      startFallbackSpeech();
+    });
+  }
+
+  function stopRec(cancel) {
+    recCanceled = !!cancel;
+    clearInterval(recTimer);
+    stopWaveform();
+    if (srObj) {
+      try { if (cancel) srObj.abort(); else srObj.stop(); } catch (e) {}
+      if (cancel) resetRecUI();
+      return;
+    }
+    if (mediaRec && mediaRec.state !== "inactive") {
+      try { mediaRec.stop(); } catch (e) { resetRecUI(); }
+    } else {
+      resetRecUI();
+    }
+  }
+
+  app.el.mic.addEventListener("contextmenu", function(e) { e.preventDefault(); });
+
+  app.el.mic.addEventListener("pointerdown", function(e) {
+    e.preventDefault();
+    app.unlockAudio();
+    if (app.state.gen || micMode === "busy") return;
+    if (micMode === "idle") {
+      isPointerDown = true;
+      pressDownTime = Date.now();
+      startRec();
+    } else if (micMode === "recording") {
+      isPointerDown = false;
+      stopRec(false);
+    }
+  });
+
+  function onMicRelease() {
+    if (!isPointerDown) return;
+    isPointerDown = false;
+    var heldMs = Date.now() - pressDownTime;
+    if (micMode === "recording" && heldMs >= 320) {
+      stopRec(false);
+    }
+  }
+
+  window.addEventListener("pointerup", onMicRelease);
+  window.addEventListener("pointercancel", onMicRelease);
+
+  app.el.recX.addEventListener("click", function() {
+    stopRec(true);
+  });
+})(window.YR);
+</script>
+<script id="yr-engine">
+(function(app) {
+  if (!app) return;
+
+  function getTodayUz() {
+    return new Date().toLocaleDateString("uz-UZ", {
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+  }
+
+  function isRealTimeQuery(txt) {
+    var q = txt.toLowerCase();
+    if (q.length < 4) return false;
+    return /(bugun|hozir|oxirgi|so'nggi|yangilik|chempion|kim yutdi|ob-havo|ob havo|kurs|dollar|so'm|narx|2025|2026|2027|prezident|natija|qidir|internet|boshqaydan|qayta|kim bo'ldi|qachon|necha|qancha)/.test(q);
+  }
+
+  function buildSystemPrompt() {
+    var ownerCtx = app.getOwnerContextForAI();
+    var sys = "Sen Yordamchi — aqlli, tezkor va foydali sun'iy intellekt yordamchisan.\n" +
+      "MUHIM QOIDA: Agar sendan 'seni kim yaratgan', 'yaratuvching kim', 'qaysi studiya' yoki 'sen kimsan' deb so'rashsa, albatta: 'Men Mustafo Art Lab studiyasi tomonidan O'zbekistonliklar uchun yaratilganman' deb javob ber.\n" +
+      "Bugungi sana: " + getTodayUz() + ".\n" +
+      "Foydalanuvchi qaysi tilda yozsa (asosan o'zbek tilida), o'sha tilda aniq, ravon va lo'nda javob ber.";
+    if (ownerCtx) {
+      sys += "\n\nEGANG HAQIDAGI DOIMIY XOTIRA:\n" + ownerCtx;
+    }
+    return sys;
+  }
+
+  function callOpenAIChat(hist, modelName, sig, isSearchModel) {
+    return new Promise(function(resolve, reject) {
+      var localAc = app.makeAbort();
+      var timedOut = false;
+      var timer = setTimeout(function() { timedOut = true; localAc.abort(); }, 20000);
+      var onAbort = function() { localAc.abort(); };
+      if (sig && sig.addEventListener) sig.addEventListener("abort", onAbort);
+
+      var msgs = [{ role: "system", content: buildSystemPrompt() }];
+      hist.slice(-12).forEach(function(x) {
+        msgs.push({ role: x.r === "user" ? "user" : "assistant", content: x.t });
+      });
+
+      var payload = { model: modelName, messages: msgs };
+      if (!isSearchModel) {
+        payload.temperature = 0.7;
+        payload.max_tokens = 2048;
+      }
+
+      var opts = {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + app.getOpenAIKey()
+        },
+        body: JSON.stringify(payload)
+      };
+      if (typeof AbortController !== "undefined") opts.signal = localAc.signal;
+
+      fetch("https://api.openai.com/v1/chat/completions", opts)
+        .then(function(r) {
+          return r.json().catch(function() { return {}; }).then(function(d) {
+            return { ok: r.ok, status: r.status, d: d };
+          });
+        })
+        .then(function(res) {
+          clearTimeout(timer);
+          if (sig && sig.removeEventListener) sig.removeEventListener("abort", onAbort);
+          if (!res.ok) {
+            var err = new Error((res.d.error && res.d.error.message) || ("HTTP " + res.status));
+            err.status = res.status;
+            reject(err);
+            return;
+          }
+          var rep = (res.d.choices && res.d.choices[0] && res.d.choices[0].message && res.d.choices[0].message.content) || "";
+          if (!rep.trim()) reject(new Error("Bo'sh javob"));
+          else resolve(rep.trim());
+        })
+        .catch(function(e) {
+          clearTimeout(timer);
+          if (sig && sig.removeEventListener) sig.removeEventListener("abort", onAbort);
+          if (timedOut) {
+            var te = new Error("Vaqt tugadi");
+            te.status = 408;
+            reject(te);
+          } else {
+            reject(e);
+          }
+        });
+    });
+  }
+
+  var groqModelsCache = null;
+
+  function fetchGroqModels() {
+    if (groqModelsCache && groqModelsCache.length) return Promise.resolve(groqModelsCache);
+    return fetch("https://api.groq.com/openai/v1/models", {
+      headers: { "Authorization": "Bearer " + app.getGroqKey() }
+    })
+    .then(function(r) { return r.json().catch(function() { return {}; }); })
+    .then(function(d) {
+      var arr = (d && Array.isArray(d.data)) ? d.data.map(function(x) { return x.id; }) : [];
+      var valid = arr.filter(function(id) {
+        var l = id.toLowerCase();
+        return l.indexOf("whisper") === -1 &&
+               l.indexOf("guard") === -1 &&
+               l.indexOf("tts") === -1 &&
+               l.indexOf("playai") === -1 &&
+               l.indexOf("orpheus") === -1 &&
+               l.indexOf("safeguard") === -1 &&
+               l.indexOf("embed") === -1;
+      });
+      groqModelsCache = valid;
+      return valid;
+    })
+    .catch(function() { return []; });
+  }
+
+  function askGroqAutoBackup(hist, sig, wantSearch) {
+    return fetchGroqModels().then(function(avail) {
+      var list = [];
+      if (wantSearch) {
+        avail.forEach(function(id) {
+          if (id.toLowerCase().indexOf("compound") !== -1) list.push(id);
+        });
+      }
+      var pref = ["llama-4", "qwen", "gpt-oss", "deepseek", "llama-3.3", "llama"];
+      pref.forEach(function(p) {
+        avail.forEach(function(id) {
+          if (id.toLowerCase().indexOf(p) !== -1 && list.indexOf(id) === -1) list.push(id);
+        });
+      });
+      avail.forEach(function(id) {
+        if (list.indexOf(id) === -1) list.push(id);
+      });
+      if (!list.length) return Promise.reject(new Error("Groq modellari topilmadi"));
+
+      var msgs = [{ role: "system", content: buildSystemPrompt() }];
+      hist.slice(-10).forEach(function(x) {
+        msgs.push({ role: x.r === "user" ? "user" : "assistant", content: x.t });
+      });
+
+      var idx = 0, lastErr = null;
+      function step() {
+        if (sig && sig.aborted) return Promise.reject(new Error("Bekor qilindi"));
+        if (idx >= list.length || idx >= 4) return Promise.reject(lastErr || new Error("Groq band"));
+        var curM = list[idx++];
+        var opts = {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": "Bearer " + app.getGroqKey()
+          },
+          body: JSON.stringify({
+            model: curM,
+            messages: msgs,
+            temperature: 0.6,
+            max_tokens: 1536
+          })
+        };
+        if (typeof AbortController !== "undefined" && sig) opts.signal = sig;
+
+        return fetch("https://api.groq.com/openai/v1/chat/completions", opts)
+          .then(function(r) {
+            return r.json().catch(function() { return {}; }).then(function(d) {
+              return { ok: r.ok, d: d };
+            });
+          })
+          .then(function(res) {
+            if (!res.ok) throw new Error((res.d.error && res.d.error.message) || "Groq xatosi");
+            var rep = (res.d.choices && res.d.choices[0] && res.d.choices[0].message && res.d.choices[0].message.content) || "";
+            if (!rep.trim()) throw new Error("Bo'sh javob");
+            return rep.trim();
+          })
+          .catch(function(e) {
+            if (sig && sig.aborted) throw e;
+            lastErr = e;
+            return step();
+          });
+      }
+      return step();
+    });
+  }
+
+  function askGeminiBackup(hist, sig, wantSearch) {
+    var models = ["gemini-2.5-flash", "gemini-3.5-flash-lite"];
+    var keys = app.KEYS.GEM_LIST;
+    var tries = [];
+    for (var m = 0; m < models.length; m++) {
+      for (var k = 0; k < keys.length; k++) {
+        tries.push({ m: models[m], idx: (app.gemIdx + k) % keys.length });
+      }
+    }
+    var gHist = hist.slice(-8).map(function(x) {
+      return { role: x.r === "user" ? "user" : "model", parts: [{ text: x.t }] };
+    });
+
+    var idx = 0, lastErr = null;
+    function step() {
+      if (sig && sig.aborted) return Promise.reject(new Error("Bekor qilindi"));
+      if (idx >= tries.length) return Promise.reject(lastErr || new Error("Serverlar band"));
+      var cur = tries[idx++];
+      var payload = {
+        systemInstruction: { parts: [{ text: buildSystemPrompt() }] },
+        contents: gHist
+      };
+      if (wantSearch) payload.tools = [{ google_search: {} }];
+
+      var opts = {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": keys[cur.idx]
+        },
+        body: JSON.stringify(payload)
+      };
+      if (typeof AbortController !== "undefined" && sig) opts.signal = sig;
+
+      return fetch("https://generativelanguage.googleapis.com/v1beta/models/" + cur.m + ":generateContent", opts)
+        .then(function(r) {
+          return r.json().catch(function() { return {}; }).then(function(d) {
+            return { ok: r.ok, d: d };
+          });
+        })
+        .then(function(res) {
+          if (!res.ok) throw new Error((res.d.error && res.d.error.message) || "Gemini xatosi");
+          app.gemIdx = (cur.idx + 1) % keys.length;
+          var parts = (res.d.candidates && res.d.candidates[0] && res.d.candidates[0].content && res.d.candidates[0].content.parts) || [];
+          var rep = parts.map(function(p) { return p.text || ""; }).join("").trim();
+          if (!rep) throw new Error("Bo'sh javob");
+          return rep;
+        })
+        .catch(function(e) {
+          if (sig && sig.aborted) throw e;
+          lastErr = e;
+          return step();
+        });
+    }
+    return step();
+  }
+
+  function runAI(hist, sig, wantSearch) {
+    var primaryMod = app.state.gptModel || "gpt-4o-mini";
+    var gptPromise = wantSearch
+      ? callOpenAIChat(hist, "gpt-4o-mini-search-preview", sig, true).catch(function(e) {
+          if (sig && sig.aborted) throw e;
+          return callOpenAIChat(hist, primaryMod, sig, false);
+        })
+      : callOpenAIChat(hist, primaryMod, sig, false);
+
+    return gptPromise
+      .catch(function(e) {
+        if (sig && sig.aborted) throw e;
+        return askGroqAutoBackup(hist, sig, wantSearch);
+      })
+      .catch(function(e) {
+        if (sig && sig.aborted) throw e;
+        return askGeminiBackup(hist, sig, wantSearch);
+      });
+  }
+
+  app.sendMessage = function(overrideText, opts) {
+    var isVoice = !!(opts && opts.fromVoice);
+    if (typeof app.stopSpeak === "function") app.stopSpeak();
+    if (app.state.gen) {
+      if (app.state.ac) app.state.ac.abort();
+      return;
+    }
+
+    var t = (typeof overrideText === "string" ? overrideText : app.el.inp.value).trim();
+    if (!t) return;
+
+    if (navigator.onLine === false) {
+      app.showToast("Internet aloqasi yo'q — eski chatlarni bemalol o'qishingiz mumkin");
+      return;
+    }
+
+    app.learnFromUserText(t);
+
+    var c = app.findChat(app.state.cid);
+    if (!c) {
+      app.newChat();
+      c = app.findChat(app.state.cid);
+    }
+    if (!c.m.length) {
+      clearInterval(app.state.gi);
+      app.el.cc.innerHTML = "";
+      c.t = t.length > 26 ? t.slice(0, 26) + "..." : t;
+    }
+
+    c.m.push({ r: "user", t: t });
+    app.save();
+    app.el.cc.appendChild(app.mkEl("user", t, false).w);
+    if (!isVoice) {
+      app.el.inp.value = "";
+      app.el.inp.style.height = "auto";
+    }
+    app.sc(true);
+
+    var wantSearch = isRealTimeQuery(t);
+    var ae = app.mkEl("ai", "", false);
+    app.el.cc.appendChild(ae.w);
+    app.setBtn(true);
+    app.setWaitStatus(ae.b, wantSearch);
+    app.sc(true);
+    app.state.ac = app.makeAbort();
+
+    runAI(c.m, app.state.ac.signal, wantSearch)
+      .then(function(rep) {
+        if (isVoice && typeof app.speakText === "function") {
+          app.speakText(rep, null);
+        }
+        return app.typeW(ae.b, rep, true).then(function() {
+          c.m.push({ r: "model", t: rep });
+          app.addActions(ae.w, rep);
+          if (isVoice && typeof app.bindSpeakBtn === "function") {
+            var spkBtn = ae.w.querySelector(".ab");
+            app.bindSpeakBtn(spkBtn, rep);
+          }
+          app.save();
+          app.state.msgCount++;
+          if (app.state.msgCount % 3 === 0) {
+            app.emitAdSignal("every_3_replies", app.state.msgCount);
+          }
+        });
+      })
+      .catch(function(e) {
+        app.clearStatusTimers();
+        ae.b.classList.remove("cur");
+        if (app.state.ac && app.state.ac.signal && app.state.ac.signal.aborted) {
+          if (typeof app.stopSpeak === "function") app.stopSpeak();
+          var pt = ae.b.innerText.trim();
+          if (pt && pt.indexOf("Qidirilmoqda") === -1 && pt.indexOf("O'ylanmoqda") === -1 && pt.indexOf("Vazifa") === -1 && pt.indexOf("Javob") === -1) {
+            c.m.push({ r: "model", t: pt });
+            app.addActions(ae.w, pt);
+            app.save();
+          } else {
+            ae.b.textContent = "To'xtatildi.";
+          }
+        } else {
+          ae.b.textContent = "Xatolik (" + (e.status || "tarmoq") + "): " + e.message;
+        }
+      })
+      .then(function() {
+        app.clearStatusTimers();
+        app.state.ac = null;
+        app.setBtn(false);
+        app.sc(false);
+      });
+  };
+
+  app.el.snd.addEventListener("click", function() {
+    app.sendMessage(null, { fromVoice: false });
+  });
+  app.el.inp.addEventListener("keydown", function(e) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      app.sendMessage(null, { fromVoice: false });
+    }
+  });
+})(window.YR);
+</script>
+</body>
+</html>
