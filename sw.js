@@ -1,4 +1,4 @@
-const CACHE_NAME = "yordamchi-cache-v5";
+const CACHE_NAME = "yordamchi-cache-v6";
 const ASSETS = [
   "./",
   "./index.html",
