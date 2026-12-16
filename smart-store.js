@@ -1,11 +1,8 @@
 (function(app) {
   if (!app) return;
 
-  // =========================================================================
-  // 1. SMARTFONLAR BAZASI, POCHTA XIZMATLARI VA TO'LOV SOZLAMALARI
-  // =========================================================================
-  var STORE_KEY = "yr_smartstore_items_v2";
-  var CART_KEY = "yr_smartstore_cart_v2";
+  var STORE_KEY = "yr_smartstore_items_v3";
+  var CART_KEY = "yr_smartstore_cart_v3";
 
   var DEFAULT_PHONES = [
     {
@@ -14,7 +11,8 @@
       name: "Redmi Note 14 Pro 8/256GB",
       priceNum: 3450000,
       badge: "HIT",
-      color: "#E8EEF7",
+      tone: "#2C3E50",
+      accent: "#4A77A8",
       specs: "Ekran: 6.67\" AMOLED 120Hz | Kamera: 200MP OIS | Batareya: 5500 mAh (67W) | Chip: Helio G100-Ultra",
       perks: "200MP tiniq kamera, 2 kunga yetadigan 5500 mAh batareya, 40 daqiqada to'liq quvvat"
     },
@@ -24,7 +22,8 @@
       name: "Samsung Galaxy A55 5G 8/256GB",
       priceNum: 4690000,
       badge: "PREMIUM",
-      color: "#EAE6F5",
+      tone: "#3B3554",
+      accent: "#6B5CE7",
       specs: "Ekran: 6.6\" Super AMOLED 120Hz | Kamera: 50MP OIS + 32MP selfi | Batareya: 5000 mAh | Himoya: IP67",
       perks: "Suv va changdan IP67 himoya, metall korpus, 4 yil rasmiy yangilanish, tungi tiniq video"
     },
@@ -34,7 +33,8 @@
       name: "iPhone 15 Pro 128GB",
       priceNum: 11800000,
       badge: "FLAGMAN",
-      color: "#F5ECE2",
+      tone: "#4A433B",
+      accent: "#B89B72",
       specs: "Ekran: 6.1\" Super Retina XDR 120Hz | Kamera: 48MP ProRAW | Chip: Apple A17 Pro | Korpus: Titan",
       perks: "Yengil va mustahkam titan korpus, kino darajasidagi video, eng tezkor A17 Pro protsessor"
     },
@@ -44,7 +44,8 @@
       name: "Xiaomi 14T 12/512GB Leica",
       priceNum: 6150000,
       badge: "LEICA",
-      color: "#E5F2EC",
+      tone: "#233D32",
+      accent: "#2E8B57",
       specs: "Ekran: 6.67\" 144Hz 4000 nit | Kamera: 50MP Leica Summilux | Batareya: 5000 mAh (67W) | Chip: Dimensity 8300-Ultra",
       perks: "Leica professional kamera linzalari, og'ir o'yinlarda qizimaydigan kuchli chip, 512GB katta xotira"
     },
@@ -54,7 +55,8 @@
       name: "Samsung Galaxy S24 Ultra 12/256GB",
       priceNum: 12900000,
       badge: "TOP 1",
-      color: "#F3E6E6",
+      tone: "#2E2A28",
+      accent: "#C87D55",
       specs: "Ekran: 6.8\" QHD+ 120Hz | Kamera: 200MP + 100x Zoom | Batareya: 5000 mAh | Chip: Snapdragon 8 Gen 3 + S-Pen",
       perks: "Ichki S-Pen ruchka, 100x uzoqni yaqinlashtirish, quyoshda yarqiramaydigan Gorilla Armor ekran"
     },
@@ -64,7 +66,8 @@
       name: "iPhone 13 128GB (Yangi)",
       priceNum: 6950000,
       badge: "OMMABOP",
-      color: "#E6F1F5",
+      tone: "#253B4A",
+      accent: "#4FA3D1",
       specs: "Ekran: 6.1\" OLED Super Retina | Kamera: 12MP Dual Kino | Chip: Apple A15 Bionic | Face ID",
       perks: "Eng hamyonbop va ishonchli iPhone, kechasi ham tiniq rasm, 1 kunlik barqaror quvvat"
     },
@@ -74,7 +77,8 @@
       name: "AirPods Pro 2 (USB-C)",
       priceNum: 2890000,
       badge: "AUDIO",
-      color: "#EFECE6",
+      tone: "#383632",
+      accent: "#8A857C",
       specs: "Chip: Apple H2 | Shovqinni bosish: ANC 2x | Himoya: IP54 | Quvvat: 30 soat keys bilan",
       perks: "Tashqi shovqinni 2 baravar kuchli bosadi, tiniq qo'ng'iroq ovozi, iPhone va Android ga ulanadi"
     }
@@ -89,6 +93,31 @@
 
   function fmtSum(n) {
     return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
+  }
+
+  function phoneSvg(it) {
+    var t = it.tone || "#2C3E50";
+    var a = it.accent || "#4A77A8";
+    if (it.brand === "AKSESUAR") {
+      return '<svg viewBox="0 0 80 64" width="68" height="54" xmlns="http://www.w3.org/2000/svg">' +
+        '<rect x="20" y="10" width="40" height="46" rx="14" fill="' + t + '"/>' +
+        '<rect x="25" y="15" width="30" height="36" rx="10" fill="#F7F5F0"/>' +
+        '<circle cx="34" cy="30" r="5" fill="' + a + '"/>' +
+        '<circle cx="46" cy="30" r="5" fill="' + a + '"/>' +
+        '<rect x="37" y="42" width="6" height="3" rx="1.5" fill="' + t + '"/>' +
+        '</svg>';
+    }
+    return '<svg viewBox="0 0 64 76" width="54" height="64" xmlns="http://www.w3.org/2000/svg">' +
+      '<rect x="11" y="4" width="42" height="68" rx="9" fill="' + t + '"/>' +
+      '<rect x="14" y="7" width="36" height="62" rx="7" fill="#F8F6F2"/>' +
+      '<rect x="18" y="11" width="18" height="19" rx="5" fill="' + t + '" opacity="0.9"/>' +
+      '<circle cx="24" cy="17" r="3.4" fill="#FFF"/>' +
+      '<circle cx="24" cy="17" r="1.6" fill="' + a + '"/>' +
+      '<circle cx="24" cy="25" r="3.4" fill="#FFF"/>' +
+      '<circle cx="24" cy="25" r="1.6" fill="' + a + '"/>' +
+      '<circle cx="31" cy="21" r="2.6" fill="#E2DFD7"/>' +
+      '<rect x="25" y="64" width="14" height="2.2" rx="1.1" fill="' + t + '" opacity="0.45"/>' +
+      '</svg>';
   }
 
   function loadItems() {
@@ -118,45 +147,41 @@
   var items = loadItems();
   var cart = loadCart();
   var activeBrand = "BARCHASI";
-  var compareQueue = []; // Solishtirish uchun tanlangan 2 ta telefon ID si
+  var compareQueue = [];
 
-  // =========================================================================
-  // 2. LIQUID GLASS VITRINA, SOLISHTIRISH VA TO'LOV OYNASI CSS
-  // =========================================================================
   var st = document.createElement("style");
   st.textContent = [
-    "#yrStoreWrap{position:relative;z-index:6;background:rgba(255,255,255,.58);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid rgba(255,255,255,.92);padding:8px 12px 10px;display:flex;flex-direction:column;gap:8px;flex-shrink:0}",
-    ".st-head{display:flex;align-items:center;justify-content:space-between;gap:6px}",
-    ".st-brand{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#1B1A18}",
-    ".st-pill{background:#1B5E40;color:#FFF;font-size:10px;padding:2px 7px;border-radius:10px;font-weight:600}",
-    ".st-acts{display:flex;align-items:center;gap:5px}",
-    ".st-btn{background:rgba(255,255,255,.9);border:1px solid rgba(0,0,0,.08);border-radius:12px;padding:5px 8px;font-size:11px;font-weight:600;color:#1B1A18;cursor:pointer;display:inline-flex;align-items:center;gap:4px;touch-action:manipulation}",
-    ".st-btn.blk{background:#0D0D0D;color:#FFF;border-color:#0D0D0D}",
-    ".st-btn.grn{background:#1B5E40;color:#FFF;border-color:#1B5E40}",
+    ".hdr-shop-grp{display:flex;align-items:center;gap:7px}",
+    ".h-ico{position:relative;width:38px;height:38px;border-radius:13px;border:1px solid rgba(255,255,255,.92);background:rgba(255,255,255,.72);backdrop-filter:blur(16px);box-shadow:0 4px 12px rgba(0,0,0,.04);color:#1B1A18;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;touch-action:manipulation}",
+    ".h-ico:active{transform:scale(.9)}",
+    ".h-ico.dark{background:#0D0D0D;color:#FFF;border-color:#0D0D0D}",
+    ".h-badge{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#B83227;color:#FFF;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center}",
+    ".h-badge.on{display:inline-flex}",
+    "#yrStoreWrap{position:relative;z-index:6;background:rgba(255,255,255,.55);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-bottom:1px solid rgba(255,255,255,.9);padding:7px 12px 9px;display:flex;flex-direction:column;gap:7px;flex-shrink:0}",
     ".st-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}",
     ".st-tabs::-webkit-scrollbar{display:none}",
-    ".st-tab{background:rgba(255,255,255,.74);border:1px solid rgba(255,255,255,.95);border-radius:11px;padding:4px 10px;font-size:11px;font-weight:600;color:#66625B;cursor:pointer;white-space:nowrap;touch-action:manipulation}",
+    ".st-tab{background:rgba(255,255,255,.76);border:1px solid rgba(255,255,255,.95);border-radius:11px;padding:4px 10px;font-size:11px;font-weight:600;color:#66625B;cursor:pointer;white-space:nowrap;touch-action:manipulation}",
     ".st-tab.on{background:#0D0D0D;color:#FFF;border-color:#0D0D0D}",
     ".st-grid{display:flex;gap:9px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}",
     ".st-grid::-webkit-scrollbar{display:none}",
-    ".ph-card{min-width:170px;max-width:170px;background:rgba(255,255,255,.92);border:1px solid #FFF;border-radius:18px;padding:10px;box-shadow:0 4px 14px rgba(35,30,22,.06);display:flex;flex-direction:column;justify-content:space-between;gap:5px;flex-shrink:0;transition:transform .14s}",
+    ".ph-card{min-width:166px;max-width:166px;background:rgba(255,255,255,.92);border:1px solid #FFF;border-radius:18px;padding:9px;box-shadow:0 4px 14px rgba(35,30,22,.06);display:flex;flex-direction:column;justify-content:space-between;gap:5px;flex-shrink:0;transition:transform .14s}",
     ".ph-card.hit{border:1.8px solid #0D0D0D;box-shadow:0 6px 18px rgba(13,13,13,.16)}",
     ".ph-card.cmp{border:1.8px solid #1B5E40;background:#F6FBF8}",
     ".ph-top{display:flex;align-items:center;justify-content:space-between;gap:4px}",
     ".ph-br{font-size:9.5px;font-weight:700;color:#66625B}",
-    ".ph-bg{font-size:9px;font-weight:700;padding:2px 6px;border-radius:8px;color:#1B1A18}",
+    ".ph-bg{font-size:9px;font-weight:700;padding:2px 6px;border-radius:8px;background:#EFECE6;color:#1B1A18}",
+    ".ph-img{height:68px;border-radius:13px;background:linear-gradient(180deg,#FAF8F4,#EFECE6);display:flex;align-items:center;justify-content:center;border:1px solid rgba(0,0,0,.04)}",
     ".ph-nm{font-size:12.5px;font-weight:700;color:#1B1A18;line-height:1.25;min-height:31px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
-    ".ph-sp{font-size:10.5px;color:#66625B;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
     ".ph-pr{font-size:12.5px;font-weight:700;color:#1B5E40}",
     ".ph-btns{display:flex;gap:4px;margin-top:2px}",
-    ".ph-ai{flex:1;padding:6px 5px;border-radius:10px;border:1px solid rgba(0,0,0,.1);background:#F5F3EE;color:#1B1A18;font-size:10.5px;font-weight:600;cursor:pointer}",
+    ".ph-det{flex:1;padding:6px 5px;border-radius:10px;border:1px solid rgba(0,0,0,.1);background:#F5F3EE;color:#1B1A18;font-size:10.5px;font-weight:600;cursor:pointer}",
     ".ph-cmp{padding:6px 7px;border-radius:10px;border:1px solid rgba(0,0,0,.1);background:#FFF;color:#1B1A18;font-size:10.5px;font-weight:600;cursor:pointer}",
     ".ph-cmp.on{background:#1B5E40;color:#FFF;border-color:#1B5E40}",
     ".ph-buy{width:100%;padding:6px 8px;border-radius:10px;border:none;background:#0D0D0D;color:#FFF;font-size:11px;font-weight:700;cursor:pointer;margin-top:2px}",
     ".yr-modal{display:none;position:fixed;inset:0;background:rgba(25,23,20,.42);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:130;align-items:center;justify-content:center;padding:16px}",
     ".yr-modal .mc{width:100%;max-width:375px;max-height:90dvh;overflow-y:auto;background:rgba(255,253,249,.98);border:1px solid #FFF;border-radius:24px;padding:20px;box-shadow:0 20px 50px rgba(0,0,0,.2)}",
     ".yr-modal h3{font-size:16px;margin-bottom:4px}",
-    ".yr-modal p{font-size:12px;color:#66625B;margin-bottom:10px}",
+    ".yr-modal p{font-size:12px;color:#66625B;margin-bottom:10px;line-height:1.45}",
     ".yr-modal input,.yr-modal select{width:100%;padding:10px 12px;border-radius:13px;border:1px solid rgba(0,0,0,.12);background:#FFF;font-size:14px;margin-bottom:8px;outline:none}",
     ".ct-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:13px}",
     ".ct-qty{display:flex;align-items:center;gap:6px}",
@@ -172,22 +197,25 @@
   ].join("");
   document.head.appendChild(st);
   // =========================================================================
-  // 3. VITRINA PANELI, SAVAT + POCHTA + HUMO/UZCARD AVTO TO'LOV OYNASI
+  // 2. TEPADAGI "YORDAMCHI" YUZUVI O'RNIGA MAYDA IKONKALARNI QO'YISH
   // =========================================================================
   var header = document.querySelector("header");
+  var brandEl = header ? header.querySelector(".brand") : null;
   var cc = document.getElementById("cc");
+
+  if (brandEl) {
+    brandEl.innerHTML = [
+      '<div class="hdr-shop-grp">',
+      '  <button type="button" class="h-ico" id="hVoiceBtn" title="Ovozli qidiruv">&#127908;</button>',
+      '  <button type="button" class="h-ico" id="hCartBtn" title="Savat">&#128722;<span class="h-badge" id="hCartBadge">0</span></button>',
+      '  <button type="button" class="h-ico dark" id="hAddBtn" title="Yangi tovar">+</button>',
+      '</div>'
+    ].join("");
+  }
+
   var wrap = document.createElement("section");
   wrap.id = "yrStoreWrap";
   wrap.innerHTML = [
-    '<div class="st-head">',
-    '  <div class="st-brand"><span>Smartfon Market</span><span class="st-pill">AI SOTUVCHI</span></div>',
-    '  <div class="st-acts">',
-    '    <button type="button" class="st-btn grn" id="stVoiceFind">&#127908; Qidirish</button>',
-    '    <button type="button" class="st-btn" id="stOpenCart">Savat (<span id="stCartCnt">0</span>)</button>',
-    '    <button type="button" class="st-btn blk" id="stOpenAdd">+ Tovar</button>',
-    '    <button type="button" class="st-btn" id="stHideBtn">Yopish</button>',
-    '  </div>',
-    '</div>',
     '<div class="st-tabs" id="stTabs">',
     '  <button type="button" class="st-tab on" data-b="BARCHASI">Barchasi</button>',
     '  <button type="button" class="st-tab" data-b="REDMI">Xiaomi / Redmi</button>',
@@ -202,6 +230,26 @@
     header.parentNode.insertBefore(wrap, cc);
   }
 
+  // Batafsil Ma'lumot Modali
+  var detModal = document.createElement("div");
+  detModal.className = "yr-modal";
+  detModal.innerHTML = [
+    '<div class="mc">',
+    '  <div id="detImgBox" style="display:flex;justify-content:center;padding:10px;background:#F5F3EE;border-radius:16px;margin-bottom:10px"></div>',
+    '  <h3 id="detTitle"></h3>',
+    '  <div id="detPrice" style="color:#1B5E40;font-weight:700;font-size:14px;margin-bottom:8px"></div>',
+    '  <p id="detSpecs"></p>',
+    '  <p id="detPerks"></p>',
+    '  <div class="ma">',
+    '    <button type="button" class="btn bc" id="detClose">Yopish</button>',
+    '    <button type="button" class="btn bs" id="detAddCart">+ Savatga solish</button>',
+    '  </div>',
+    '</div>'
+  ].join("");
+  document.body.appendChild(detModal);
+  var currentDetailItem = null;
+
+  // Savat, Pochta va Humo/Uzcard Avto-To'lov Modali
   var courierOptions = COURIERS.map(function(c) {
     return '<option value="' + c.id + '">' + c.name + ' (+' + fmtSum(c.fee) + ' | ' + c.eta + ')</option>';
   }).join("");
@@ -227,8 +275,8 @@
     '  <div class="card-box">',
     '    <input type="tel" id="ctCardNum" maxlength="19" placeholder="9860 •••• •••• ••••">',
     '    <div class="card-row">',
-    '      <input type="tel" id="ctCardExp" maxlength="5" placeholder="OO/YY (masalan: 08/28)">',
-    '      <input type="tel" id="ctCardSms" maxlength="6" placeholder="SMS kod (ixtiyoriy)">',
+    '      <input type="tel" id="ctCardExp" maxlength="5" placeholder="OO/YY (08/28)">',
+    '      <input type="tel" id="ctCardSms" maxlength="6" placeholder="SMS kod">',
     '    </div>',
     '  </div>',
     '  <div class="ma">',
@@ -239,12 +287,13 @@
   ].join("");
   document.body.appendChild(cartModal);
 
+  // Yangi Smartfon Qo'shish Modali
   var addModal = document.createElement("div");
   addModal.className = "yr-modal";
   addModal.innerHTML = [
     '<div class="mc">',
     '  <h3>Yangi smartfon joylash</h3>',
-    '  <p>Qo\'shilgan model vitrinaga chiqadi va AI uni ovozda maqtab sotadi.</p>',
+    '  <p>Qo\'shilgan model darhol vitrinaga rasmi bilan chiqadi.</p>',
     '  <select id="adBrand">',
     '    <option value="REDMI">Xiaomi / Redmi</option>',
     '    <option value="SAMSUNG">Samsung</option>',
@@ -264,13 +313,16 @@
   document.body.appendChild(addModal);
 
   var grid = document.getElementById("stGrid");
-  var cartCnt = document.getElementById("stCartCnt");
+  var cartBadge = document.getElementById("hCartBadge");
   var paySystem = "HUMO";
 
   function updateCartBadge() {
     var totalQty = 0;
     cart.forEach(function(c) { totalQty += c.qty; });
-    if (cartCnt) cartCnt.textContent = String(totalQty);
+    if (cartBadge) {
+      cartBadge.textContent = String(totalQty);
+      cartBadge.classList.toggle("on", totalQty > 0);
+    }
   }
 
   function addToCart(item) {
@@ -285,6 +337,16 @@
     app.showToast(item.name + " savatga qo'shildi");
   }
 
+  function openDetail(item) {
+    currentDetailItem = item;
+    document.getElementById("detImgBox").innerHTML = phoneSvg(item);
+    document.getElementById("detTitle").textContent = item.name;
+    document.getElementById("detPrice").textContent = fmtSum(item.priceNum);
+    document.getElementById("detSpecs").textContent = "Xarakteristika: " + (item.specs || "");
+    document.getElementById("detPerks").textContent = "Afzalliklari: " + (item.perks || "");
+    detModal.style.display = "flex";
+  }
+
   function toggleCompare(item) {
     var idx = compareQueue.indexOf(item.id);
     if (idx !== -1) {
@@ -295,7 +357,7 @@
     compareQueue.push(item.id);
     if (compareQueue.length < 2) {
       renderGrid("");
-      app.showToast("Endi solishtirish uchun 2-smartfonni tanlang");
+      app.showToast("2-smartfonni ham tanlang");
       return;
     }
     var p1 = items.filter(function(x) { return x.id === compareQueue[0]; })[0];
@@ -306,12 +368,18 @@
 
     if (typeof app.unlockAudio === "function") app.unlockAudio();
     var cmpPrompt = [
-      "Ikkita smartfonni xarakteristikasi va narxi bo'yicha jonli, sodda va tushunarli qilib solishtirib ber:",
-      "1-smartfon: " + p1.name + " (" + fmtSum(p1.priceNum) + ") — " + p1.specs + ". Afzalligi: " + p1.perks,
-      "2-smartfon: " + p2.name + " (" + fmtSum(p2.priceNum) + ") — " + p2.specs + ". Afzalligi: " + p2.perks,
-      "Qaysi biri kamera, o'yin va batareyada ustunligini aytib, qaysi birini sotib olishni tavsiya qil."
+      "Ikkita smartfonni xarakteristikasi va narxi bo'yicha qisqa, aniq va tushunarli solishtirib ber:",
+      "1) " + p1.name + " (" + fmtSum(p1.priceNum) + "): " + p1.specs + ". Afzallik: " + p1.perks,
+      "2) " + p2.name + " (" + fmtSum(p2.priceNum) + "): " + p2.specs + ". Afzallik: " + p2.perks,
+      "Qaysi biri qaysi foydalanuvchiga mosligini aytib yakunla."
     ].join("\n");
-    app.sendMessage(cmpPrompt, { fromVoice: true });
+
+    if (typeof app.sendMessage === "function") {
+      app.sendMessage(cmpPrompt, { fromVoice: true });
+    } else if (app.el && app.el.inp) {
+      app.el.inp.value = cmpPrompt;
+      if (typeof app.resizeInp === "function") app.resizeInp();
+    }
   }
 
   function renderGrid(highlightText) {
@@ -331,31 +399,22 @@
       card.innerHTML = [
         '<div class="ph-top">',
         '  <span class="ph-br">' + app.esc(it.brand) + '</span>',
-        '  <span class="ph-bg" style="background:' + (it.color || "#EFECE6") + '">' + app.esc(it.badge || "SOTUVDA") + '</span>',
+        '  <span class="ph-bg">' + app.esc(it.badge || "SOTUVDA") + '</span>',
         '</div>',
+        '<div class="ph-img">' + phoneSvg(it) + '</div>',
         '<div class="ph-nm">' + app.esc(it.name) + '</div>',
-        '<div class="ph-sp">' + app.esc(it.specs || it.perks) + '</div>',
         '<div class="ph-pr">' + fmtSum(it.priceNum) + '</div>',
         '<div class="ph-btns">',
-        '  <button type="button" class="ph-ai">&#128266; Maqtash</button>',
+        '  <button type="button" class="ph-det">Batafsil</button>',
         '  <button type="button" class="ph-cmp' + (isCmp ? " on" : "") + '">' + (isCmp ? "Tanlandi" : "Solishtir") + '</button>',
         '</div>',
-        '<button type="button" class="ph-buy">+ Savatga solish</button>'
+        '<button type="button" class="ph-buy">+ Savat</button>'
       ].join("");
 
-      card.querySelector(".ph-ai").addEventListener("click", function() {
-        if (typeof app.unlockAudio === "function") app.unlockAudio();
-        var prompt = "Menga do'kondagi «" + it.name + "» (" + fmtSum(it.priceNum) + ") smartfonini jonli, sodda va ishonarli qilib maqtab ber. Xarakteristikasi: " + (it.specs || it.perks) + ". Kimga mos kelishini aytib sotib olishga unda.";
-        app.sendMessage(prompt, { fromVoice: true });
-      });
-
-      card.querySelector(".ph-cmp").addEventListener("click", function() {
-        toggleCompare(it);
-      });
-
-      card.querySelector(".ph-buy").addEventListener("click", function() {
-        addToCart(it);
-      });
+      card.querySelector(".ph-img").addEventListener("click", function() { openDetail(it); });
+      card.querySelector(".ph-det").addEventListener("click", function() { openDetail(it); });
+      card.querySelector(".ph-cmp").addEventListener("click", function() { toggleCompare(it); });
+      card.querySelector(".ph-buy").addEventListener("click", function() { addToCart(it); });
 
       grid.appendChild(card);
     });
@@ -376,7 +435,7 @@
     listEl.innerHTML = "";
 
     if (!cart.length) {
-      sumEl.innerHTML = "Savat hozircha bo'sh. Vitrinadan <strong>+ Savatga solish</strong> tugmasini bosing.";
+      sumEl.innerHTML = "Savat hozircha bo'sh. Vitrinadan <strong>+ Savat</strong> tugmasini bosing.";
       return;
     }
 
@@ -421,9 +480,6 @@
     ].join("<br>");
   }
 
-  // =========================================================================
-  // 4. AI SOTUVCHI KONTEKSTI (KATALOG + XARAKTERISTIKALAR)
-  // =========================================================================
   var origGetCtx = app.getOwnerContextForAI;
   app.getOwnerContextForAI = function() {
     var base = typeof origGetCtx === "function" ? origGetCtx() : "";
@@ -432,12 +488,10 @@
     }).join("\n");
 
     var rules = [
-      "SEN USHBU SMARTFON DO'KONINING ENG TAJRIBALI VA XUSHMUOMALA AI SOTUVCHI-MASLAHATCHISISAN.",
-      "QOIDALAR:",
-      "1. Xaridor ovozda yoki matnda smartfon qidirsa, byudjet aytsa yoki 2 ta telefonni solishtirishni so'rasa, faqat quyidagi DO'KON KATALOGIdan aniq javob ber.",
-      "2. Javobing ovozda o'qilishi uchun qisqa (3-5 gap), jonli va tabiiy o'zbek tilida bo'lsin.",
-      "3. Yetkazib berish faqat pochta xizmatlari (BTS Express, EMU Express, Fargo, O'zbekiston Pochtasi) orqali amalga oshiriladi, to'lovlar Humo va Uzcard orqali avtomatik qabul qilinadi.",
-      "4. Oxirida xaridorni vitrinadagi '+ Savatga solish' tugmasini bosishga muloyimlik bilan unda.",
+      "SEN SMARTFON DO'KONINING AI MASLAHATCHISISAN.",
+      "1. Xaridor smartfon qidirsa yoki 2 ta modelni solishtirishni so'rasa, faqat quyidagi DO'KON KATALOGIdan aniq javob ber.",
+      "2. Javobing ovozda o'qilishi uchun qisqa (3-5 gap), ravon va tabiiy o'zbek tilida bo'lsin.",
+      "3. Yetkazib berish pochta xizmatlari (BTS Express, EMU Express, Fargo, O'zbekiston Pochtasi) orqali, to'lovlar esa Humo va Uzcard orqali avtomatik amalga oshiriladi.",
       "",
       "DO'KON KATALOGI:",
       catalog
@@ -452,9 +506,22 @@
     return origTypeW.apply(this, arguments);
   };
 
-  // =========================================================================
-  // 5. HODISALAR, OVOZLI QIDIRUV VA HUMO / UZCARD AVTO-TO'LOV
-  // =========================================================================
+  // Javoblar chizilganda karnaycha tugmasi doim ishlashini kafolatlash
+  var origAddActions = app.addActions;
+  if (typeof origAddActions === "function") {
+    app.addActions = function(w, txt) {
+      origAddActions.apply(this, arguments);
+      var btns = w.querySelectorAll(".ab");
+      if (btns && btns[0] && typeof app.speakText === "function") {
+        var spk = btns[0];
+        spk.onclick = function(ev) {
+          ev.stopPropagation();
+          app.speakText(txt, spk);
+        };
+      }
+    };
+  }
+
   document.getElementById("stTabs").addEventListener("click", function(e) {
     var btn = e.target.closest(".st-tab");
     if (!btn) return;
@@ -464,21 +531,40 @@
     renderGrid("");
   });
 
-  document.getElementById("stVoiceFind").addEventListener("click", function() {
-    var micBtn = document.getElementById("mic");
-    app.showToast("Qanday smartfon kerakligini gapiring...");
-    if (micBtn) {
-      micBtn.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
-    }
+  var hVoiceBtn = document.getElementById("hVoiceBtn");
+  if (hVoiceBtn) {
+    hVoiceBtn.addEventListener("click", function() {
+      var micBtn = document.getElementById("mic");
+      app.showToast("Qanday smartfon kerakligini gapiring...");
+      if (micBtn) micBtn.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    });
+  }
+
+  var hCartBtn = document.getElementById("hCartBtn");
+  if (hCartBtn) {
+    hCartBtn.addEventListener("click", function() {
+      renderCartModal();
+      cartModal.style.display = "flex";
+    });
+  }
+
+  var hAddBtn = document.getElementById("hAddBtn");
+  if (hAddBtn) {
+    hAddBtn.addEventListener("click", function() {
+      addModal.style.display = "flex";
+    });
+  }
+
+  document.getElementById("detClose").addEventListener("click", function() {
+    detModal.style.display = "none";
   });
 
-  document.getElementById("stOpenCart").addEventListener("click", function() {
-    renderCartModal();
-    cartModal.style.display = "flex";
+  document.getElementById("detAddCart").addEventListener("click", function() {
+    if (currentDetailItem) addToCart(currentDetailItem);
+    detModal.style.display = "none";
   });
 
   document.getElementById("ctCourier").addEventListener("change", renderCartModal);
-
   document.getElementById("ctClose").addEventListener("click", function() {
     cartModal.style.display = "none";
   });
@@ -565,14 +651,7 @@
 
       app.sysNotice(receipt);
       app.showToast("To'lov qabul qilindi va pochtaga yo'naltirildi!");
-      if (typeof app.speakText === "function") {
-        app.speakText("Rahmat! To'lovingiz " + paySystem + " kartasi orqali muvaffaqiyatli qabul qilindi. Buyurtmangiz " + cour.name.split(" (")[0] + " pochtasi orqali manzilingizga jo'natiladi.", null);
-      }
-    }, 1200);
-  });
-
-  document.getElementById("stOpenAdd").addEventListener("click", function() {
-    addModal.style.display = "flex";
+    }, 1000);
   });
 
   document.getElementById("adCancel").addEventListener("click", function() {
@@ -597,7 +676,8 @@
       name: name,
       priceNum: priceNum,
       badge: "YANGI",
-      color: "#E5F2EC",
+      tone: "#233D32",
+      accent: "#2E8B57",
       specs: specs || perks || "Yangi kafolatlangan smartfon",
       perks: perks || specs || "Sifatli va kafolatlangan mahsulot"
     });
@@ -609,16 +689,7 @@
     document.getElementById("adSpecs").value = "";
     document.getElementById("adPerks").value = "";
     addModal.style.display = "none";
-    app.showToast("Yangi smartfon vitrinaga qo'shildi!");
-  });
-
-  var hideBtn = document.getElementById("stHideBtn");
-  var tabsEl = document.getElementById("stTabs");
-  hideBtn.addEventListener("click", function() {
-    var hidden = grid.style.display === "none";
-    grid.style.display = hidden ? "flex" : "none";
-    tabsEl.style.display = hidden ? "flex" : "none";
-    hideBtn.textContent = hidden ? "Yopish" : "Vitrina";
+    app.showToast("Yangi smartfon rasmi bilan qo'shildi!");
   });
 
   updateCartBadge();
