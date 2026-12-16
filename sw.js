@@ -1,7 +1,9 @@
-const CACHE_NAME = "yordamchi-cache-v3";
+const CACHE_NAME = "yordamchi-cache-v4";
 const ASSETS = [
   "./",
-  "./index.html"
+  "./index.html",
+  "./fast-tts.js",
+  "./smart-store.js"
 ];
 
 self.addEventListener("install", (event) => {
@@ -28,13 +30,12 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(req.url);
 
-  // Tashqi API so'rovlariga (OpenAI, Gemini, Groq) aralashmaydi
+  // Tashqi API so'rovlariga aralashmaydi
   if (url.origin !== self.location.origin) {
     return;
   }
 
-  // index.html va sahifa so'rovlari: avval internetdan yangisini olishga harakat qiladi,
-  // internet bo'lmasa darhol keshdagi index.html ni qaytaradi
+  // Avval internetdan yangi versiyani oladi, internet bo'lmasa keshdan ochadi
   event.respondWith(
     fetch(req)
       .then((res) => {
