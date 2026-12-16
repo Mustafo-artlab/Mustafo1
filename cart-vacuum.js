@@ -1,9 +1,11 @@
 (function() {
   var st = document.createElement("style");
   st.textContent = [
-    ".yr-vac-clone{position:fixed;z-index:9999;pointer-events:none;transform-origin:center center;will-change:transform,opacity,filter;border-radius:14px;overflow:hidden;box-shadow:0 12px 28px rgba(0,0,0,.22)}",
-    "@keyframes yrCartGulp{0%{transform:scale(1)}30%{transform:scale(1.34) rotate(-10deg)}65%{transform:scale(.86) rotate(6deg)}100%{transform:scale(1) rotate(0deg)}}",
-    ".yr-cart-gulp{animation:yrCartGulp .42s cubic-bezier(.22,1,.36,1)}"
+    ".yr-vac-clone{position:fixed;z-index:9999;pointer-events:none;background:transparent!important;box-shadow:none!important;border:none!important;transform-origin:center center;will-change:transform,opacity,filter;display:flex;align-items:center;justify-content:center}",
+    ".yr-vac-clone img{width:100%;height:100%;object-fit:contain;background:transparent!important;mix-blend-mode:multiply;filter:drop-shadow(0 12px 20px rgba(0,0,0,.28))}",
+    ".yr-vac-clone svg{width:100%;height:100%;filter:drop-shadow(0 12px 20px rgba(0,0,0,.28))}",
+    "@keyframes yrCartGulp{0%{transform:scale(1)}30%{transform:scale(1.38) rotate(-12deg)}65%{transform:scale(.84) rotate(7deg)}100%{transform:scale(1) rotate(0deg)}}",
+    ".yr-cart-gulp{animation:yrCartGulp .48s cubic-bezier(.22,1,.36,1)}"
   ].join("");
   document.head.appendChild(st);
 
@@ -11,7 +13,8 @@
     var cartBtn = document.getElementById("hCartBtn");
     if (!cartBtn || !sourceEl) return;
 
-    var srcRect = sourceEl.getBoundingClientRect();
+    var targetEl = sourceEl.querySelector("img") || sourceEl.querySelector("svg") || sourceEl;
+    var srcRect = targetEl.getBoundingClientRect();
     var dstRect = cartBtn.getBoundingClientRect();
     if (!srcRect.width || !dstRect.width) return;
 
@@ -24,78 +27,70 @@
     var dy = endY - startY;
     var angle = Math.atan2(dy, dx) * (180 / Math.PI);
 
-    // Uchib boruvchi telefon klonini yaratish
     var clone = document.createElement("div");
     clone.className = "yr-vac-clone";
     clone.style.left = srcRect.left + "px";
     clone.style.top = srcRect.top + "px";
     clone.style.width = srcRect.width + "px";
     clone.style.height = srcRect.height + "px";
-    clone.style.background = "rgba(255,255,255,.94)";
-    clone.style.display = "flex";
-    clone.style.alignItems = "center";
-    clone.style.justifyContent = "center";
 
-    var realImg = sourceEl.querySelector("img");
-    var svgEl = sourceEl.querySelector("svg");
-    if (realImg) {
+    if (targetEl.tagName === "IMG") {
       var imgCopy = document.createElement("img");
-      imgCopy.src = realImg.src;
-      imgCopy.style.width = "100%";
-      imgCopy.style.height = "100%";
-      imgCopy.style.objectFit = "contain";
+      imgCopy.src = targetEl.src;
       clone.appendChild(imgCopy);
-    } else if (svgEl) {
-      clone.appendChild(svgEl.cloneNode(true));
+    } else if (targetEl.tagName === "SVG" || targetEl.tagName === "svg") {
+      clone.appendChild(targetEl.cloneNode(true));
     } else {
-      clone.innerHTML = sourceEl.innerHTML;
+      clone.innerHTML = targetEl.innerHTML;
     }
 
     document.body.appendChild(clone);
 
-    // Plisos tortib yutishi: pachoqlanish, burishish va savat ichiga so'rilish
+    // 1) Avval telefonning o'zi kattalashadi (0 -> 0.28)
+    // 2) Keyin sekinroq plisos tortgandek pachoqlanib, burishib savat ichiga kiradi (0.28 -> 1)
     var keyframes = [
       {
         offset: 0,
         transform: "translate3d(0, 0, 0) rotate(0deg) scale(1, 1) skew(0deg, 0deg)",
-        borderRadius: "14px",
         filter: "blur(0px)",
         opacity: 1
       },
       {
-        offset: 0.18,
-        transform: "translate3d(" + (dx * 0.06) + "px, " + (dy * 0.06 + 8) + "px, 0) rotate(" + (angle * 0.18) + "deg) scale(1.08, 0.72) skew(-18deg, 12deg)",
-        borderRadius: "28px 8px 34px 10px",
+        offset: 0.24,
+        transform: "translate3d(0, -14px, 0) rotate(-4deg) scale(1.38, 1.38) skew(0deg, 0deg)",
         filter: "blur(0px)",
         opacity: 1
       },
       {
-        offset: 0.58,
-        transform: "translate3d(" + (dx * 0.62) + "px, " + (dy * 0.62) + "px, 0) rotate(" + (angle * 0.65) + "deg) scale(0.72, 0.24) skew(28deg, -16deg)",
-        borderRadius: "45% 15% 50% 20%",
-        filter: "blur(0.6px)",
+        offset: 0.42,
+        transform: "translate3d(" + (dx * 0.14) + "px, " + (dy * 0.14 - 4) + "px, 0) rotate(" + (angle * 0.22) + "deg) scale(1.24, 0.78) skew(-18deg, 13deg)",
+        filter: "blur(0px)",
+        opacity: 1
+      },
+      {
+        offset: 0.72,
+        transform: "translate3d(" + (dx * 0.65) + "px, " + (dy * 0.65) + "px, 0) rotate(" + (angle * 0.7) + "deg) scale(0.68, 0.22) skew(28deg, -18deg)",
+        filter: "blur(0.5px)",
         opacity: 0.95
       },
       {
-        offset: 0.85,
-        transform: "translate3d(" + (dx * 0.92) + "px, " + (dy * 0.92) + "px, 0) rotate(" + (angle + 18) + "deg) scale(0.32, 0.08) skew(36deg, -22deg)",
-        borderRadius: "50%",
-        filter: "blur(1.2px)",
-        opacity: 0.8
+        offset: 0.90,
+        transform: "translate3d(" + (dx * 0.93) + "px, " + (dy * 0.93) + "px, 0) rotate(" + (angle + 22) + "deg) scale(0.28, 0.07) skew(38deg, -24deg)",
+        filter: "blur(1px)",
+        opacity: 0.82
       },
       {
         offset: 1,
-        transform: "translate3d(" + dx + "px, " + dy + "px, 0) rotate(" + (angle + 35) + "deg) scale(0.03, 0.01) skew(42deg, -25deg)",
-        borderRadius: "50%",
-        filter: "blur(2px)",
+        transform: "translate3d(" + dx + "px, " + dy + "px, 0) rotate(" + (angle + 38) + "deg) scale(0.02, 0.01) skew(44deg, -28deg)",
+        filter: "blur(1.5px)",
         opacity: 0
       }
     ];
 
     if (typeof clone.animate === "function") {
       var anim = clone.animate(keyframes, {
-        duration: 540,
-        easing: "cubic-bezier(0.55, 0.04, 0.88, 0.32)",
+        duration: 880,
+        easing: "cubic-bezier(0.32, 0.05, 0.75, 0.35)",
         fill: "forwards"
       });
       anim.onfinish = function() {
@@ -105,19 +100,18 @@
         cartBtn.classList.add("yr-cart-gulp");
       };
     } else {
-      clone.style.transition = "all .5s cubic-bezier(.55,.04,.88,.32)";
+      clone.style.transition = "all .85s cubic-bezier(.32,.05,.75,.35)";
       requestAnimationFrame(function() {
-        clone.style.transform = "translate3d(" + dx + "px," + dy + "px,0) scale(.04,.01) skew(35deg,-20deg)";
+        clone.style.transform = "translate3d(" + dx + "px," + dy + "px,0) scale(.03,.01) skew(38deg,-22deg)";
         clone.style.opacity = "0";
       });
       setTimeout(function() {
         if (clone.parentNode) clone.parentNode.removeChild(clone);
         cartBtn.classList.add("yr-cart-gulp");
-      }, 520);
+      }, 860);
     }
   }
 
-  // "+ Savat" va "Batafsil -> + Savatga solish" bosilishini ushlash
   document.addEventListener("click", function(e) {
     var buyBtn = e.target.closest(".ph-buy");
     if (buyBtn) {
