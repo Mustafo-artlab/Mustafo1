@@ -222,7 +222,6 @@
       '<div class="hdr-shop-grp">',
       '  <button type="button" class="h-ico" id="hFavBtn" title="Sevimlilar">&#9825;<span class="h-badge" id="hFavBadge">0</span></button>',
       '  <button type="button" class="h-ico" id="hCartBtn" title="Savat">&#128722;<span class="h-badge" id="hCartBadge">0</span></button>',
-      '  <button type="button" class="h-ico dark" id="hAddBtn" title="Yangi tovar">+</button>',
       '</div>'
     ].join("");
   }
