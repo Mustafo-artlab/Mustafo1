@@ -1,9 +1,9 @@
 (function(app) {
   if (!app) return;
 
-  var STORE_KEY = "yr_pro_market_items_v9";
-  var CART_KEY = "yr_pro_market_cart_v9";
-  var FAV_KEY = "yr_pro_market_favs_v9";
+  var STORE_KEY = "yr_pro_market_items_v10";
+  var CART_KEY = "yr_pro_market_cart_v10";
+  var FAV_KEY = "yr_pro_market_favs_v10";
 
   var DEFAULT_PHONES = [
     {
@@ -131,90 +131,96 @@
 
   var st = document.createElement("style");
   st.textContent = [
-    "@keyframes yrCardIn{0%{opacity:0;transform:translateY(16px) scale(.96)}100%{opacity:1;transform:translateY(0) scale(1)}}",
-    "html,body{height:100dvh!important;min-height:100dvh!important;margin:0;padding:0;overflow:hidden!important;background:radial-gradient(circle at 10% 15%,rgba(186,218,255,.58),transparent 42%),radial-gradient(circle at 88% 82%,rgba(195,238,218,.58),transparent 46%),linear-gradient(145deg,#F2F0EB,#E6EBF0 50%,#EEEBE4)!important}",
-    "header{background:rgba(255,255,255,.46)!important;backdrop-filter:blur(22px) saturate(165%)!important;-webkit-backdrop-filter:blur(22px) saturate(165%)!important;border-bottom:1px solid rgba(255,255,255,.82)!important}",
+    "@keyframes yrCardIn{0%{opacity:0;transform:translateY(12px)}100%{opacity:1;transform:translateY(0)}}",
+    "html,body{height:100dvh!important;min-height:100dvh!important;margin:0;padding:0;overflow:hidden!important;background:#FFFFFF!important;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}",
+    "header{background:rgba(255,255,255,.92)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;border-bottom:1px solid #F0F1F4!important}",
 
-    ".hdr-shop-grp{display:flex;align-items:center;gap:7px}",
-    ".h-ico{position:relative;width:35px;height:35px;border:1px solid rgba(255,255,255,.88);background:rgba(255,255,255,.52);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 4px 12px rgba(20,25,35,.06);color:#1B1A18;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:14.5px;touch-action:manipulation;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);transition:transform .15s}",
-    ".h-ico:active{transform:scale(.88)}",
-    ".h-ico.dark{background:rgba(15,16,18,.88);color:#FFF;border-color:rgba(255,255,255,.25)}",
-    ".h-badge{position:absolute;top:-2px;right:-2px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:#C8332B;color:#FFF;font-size:9.5px;font-weight:700;display:none;align-items:center;justify-content:center}",
+    ".hdr-shop-grp{display:flex;align-items:center;gap:6px}",
+    ".h-ico{position:relative;width:36px;height:36px;border:none;border-radius:50%;background:#F2F4F7;color:#1B1A18;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;touch-action:manipulation;transition:transform .14s}",
+    ".h-ico:active{transform:scale(.9)}",
+    ".h-ico.dark{background:#1F2026;color:#FFF}",
+    ".h-badge{position:absolute;top:-2px;right:-2px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#1F2026;color:#FFF;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center;border:1.5px solid #FFF}",
     ".h-badge.on{display:inline-flex}",
 
-    "#yrStoreFull{position:relative;flex:1 1 auto;width:100%;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 11px 22px;display:flex;flex-direction:column;gap:9px}",
+    "#yrStoreFull{position:relative;flex:1 1 auto;width:100%;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:8px 10px 26px;display:flex;flex-direction:column;gap:10px;background:#FFFFFF}",
     "#yrStoreFull::-webkit-scrollbar{display:none}",
 
-    ".mk-ai-search{display:flex;align-items:center;gap:6px;padding:4px 5px 4px 15px;border:1px solid rgba(255,255,255,.94);background:rgba(255,255,255,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 6px 18px rgba(20,25,35,.06);flex-shrink:0;border-radius:25px}",
-    ".mk-search{flex:1;height:36px;border:none;background:transparent;font-size:13.5px;color:#1B1A18;outline:none;min-width:0}",
-    ".mk-mic-btn,.mk-ai-btn{width:36px;height:36px;border-radius:50%;border:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;touch-action:manipulation;transition:transform .14s,background .14s}",
-    ".mk-mic-btn{background:rgba(0,0,0,.04);color:#1B1A18}",
-    ".mk-mic-btn:active,.mk-ai-btn:active{transform:scale(.9)}",
-    ".mk-ai-btn{background:#D5D2CA;color:#FFF}",
-    ".mk-ai-btn.ready{background:#0D0D0D;color:#FFF}",
+    ".mk-ai-search{display:flex;align-items:center;gap:6px;padding:4px 5px 4px 15px;background:#F2F4F7;border-radius:24px;flex-shrink:0}",
+    ".mk-search{flex:1;height:36px;border:none;background:transparent;font-size:14px;color:#1B1A18;outline:none;min-width:0}",
+    ".mk-mic-btn,.mk-ai-btn{width:34px;height:34px;border-radius:50%;border:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;touch-action:manipulation;transition:transform .14s,background .14s}",
+    ".mk-mic-btn{background:transparent;color:#1B1A18}",
+    ".mk-ai-btn{background:#D5D7DC;color:#FFF}",
+    ".mk-ai-btn.ready{background:#1F2026;color:#FFF}",
 
     ".st-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex-shrink:0}",
     ".st-tabs::-webkit-scrollbar{display:none}",
-    ".st-tab{background:rgba(255,255,255,.52);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.85);padding:5px 11px;font-size:11px;font-weight:700;color:#4B4843;cursor:pointer;white-space:nowrap;touch-action:manipulation;clip-path:polygon(7px 0,100% 0,100% calc(100% - 7px),calc(100% - 7px) 100%,0 100%,0 7px)}",
-    ".st-tab.on{background:rgba(15,16,18,.9);color:#FFF;border-color:rgba(255,255,255,.25)}",
+    ".st-tab{background:#F2F4F7;border:none;border-radius:16px;padding:6px 13px;font-size:12px;font-weight:600;color:#4B4F56;cursor:pointer;white-space:nowrap;touch-action:manipulation}",
+    ".st-tab.on{background:#1F2026;color:#FFF}",
 
     ".st-vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}",
-    ".ph-wrap{position:relative;filter:drop-shadow(0 8px 18px rgba(25,35,50,.08));animation:yrCardIn .36s cubic-bezier(.2,.8,.2,1) both}",
-    ".ph-card{position:relative;overflow:hidden;background:linear-gradient(155deg,rgba(255,255,255,.76),rgba(255,255,255,.36));backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);border:1px solid rgba(255,255,255,.9);padding:9px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;clip-path:polygon(15px 0,100% 0,100% calc(100% - 15px),calc(100% - 15px) 100%,0 100%,0 15px);transition:transform .16s}",
-    ".ph-card:active{transform:scale(.97)}",
-    ".ph-card.hit{background:linear-gradient(155deg,rgba(255,255,255,.94),rgba(218,236,255,.55));border-color:#0D0D0D}",
-    ".ph-card.cmp{background:linear-gradient(155deg,rgba(232,250,240,.9),rgba(202,240,222,.5));border-color:#1B5E40}",
+    ".ph-wrap{position:relative;animation:yrCardIn .28s ease both}",
+    ".ph-card{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:5px;background:#FFFFFF;border-radius:14px;overflow:hidden;padding-bottom:2px}",
+    ".ph-card.cmp{outline:2px solid #12B76A;outline-offset:2px}",
+    ".ph-card.hit{outline:2px solid #1F2026;outline-offset:2px}",
 
-    ".ph-img{position:relative;height:112px;background:#FFF;border:1px solid rgba(255,255,255,.85);display:flex;align-items:center;justify-content:center;clip-path:polygon(11px 0,100% 0,100% calc(100% - 11px),calc(100% - 11px) 100%,0 100%,0 11px);cursor:pointer;overflow:hidden;padding:4px}",
-    ".ph-fav{position:absolute;top:14px;right:14px;z-index:4;width:26px;height:26px;border:none;background:rgba(255,255,255,.86);backdrop-filter:blur(6px);color:#666;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.08)}",
-    ".ph-fav.on{color:#C8332B;background:rgba(255,235,235,.96)}",
-    ".ph-nm{font-size:12px;font-weight:700;color:#161513;line-height:1.25;min-height:30px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
-    ".ph-pr{font-size:13px;font-weight:800;color:#145A3B;line-height:1.1}",
-    ".ph-btns{display:flex;gap:4px}",
-    ".ph-det{flex:1;padding:6px 4px;border:1px solid rgba(255,255,255,.88);background:rgba(255,255,255,.65);color:#1B1A18;font-size:10px;font-weight:700;cursor:pointer;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}",
-    ".ph-cmp{padding:6px 7px;border:1px solid rgba(255,255,255,.88);background:rgba(255,255,255,.48);color:#1B1A18;font-size:10px;font-weight:700;cursor:pointer;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}",
-    ".ph-cmp.on{background:#1B5E40;color:#FFF;border-color:#1B5E40}",
-    ".ph-buy{width:100%;padding:7.5px 8px;border:none;background:rgba(15,16,18,.92);color:#FFF;font-size:11px;font-weight:700;letter-spacing:.2px;cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}",
-    ".ph-buy:active{transform:scale(.96)}",
+    ".ph-img{position:relative;height:164px;background:#F4F5F8;border-radius:14px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;padding:8px}",
+    ".ph-img img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}",
+    ".ph-fav{position:absolute;top:8px;right:8px;z-index:4;width:28px;height:28px;border:none;background:rgba(255,255,255,.88);color:#5A5E66;font-size:16px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;box-shadow:0 2px 6px rgba(0,0,0,.06)}",
+    ".ph-fav.on{color:#E53935}",
 
-    ".yr-uz-toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,16px) scale(.94);opacity:0;pointer-events:none;z-index:9998;display:inline-flex;align-items:center;gap:10px;padding:11px 18px;border-radius:16px;background:rgba(28,30,34,.94);color:#FFF;font-size:13.5px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.28);transition:all .24s cubic-bezier(.2,.8,.2,1);white-space:nowrap}",
+    ".ph-info{padding:2px 2px 0;display:flex;flex-direction:column;gap:3px}",
+    ".ph-pr{font-size:15px;font-weight:800;color:#1F2026;line-height:1.15}",
+    ".ph-nm{font-size:12.5px;font-weight:500;color:#3D4047;line-height:1.25;min-height:31px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}",
+
+    ".ph-btns{display:flex;gap:5px;margin-top:2px}",
+    ".ph-det,.ph-cmp{flex:1;padding:5px 4px;border:none;border-radius:8px;background:#F2F4F7;color:#4B4F56;font-size:10.5px;font-weight:600;cursor:pointer}",
+    ".ph-cmp.on{background:#12B76A;color:#FFF}",
+
+    ".ph-buy{width:100%;height:36px;margin-top:4px;border:none;border-radius:10px;background:#F0EEFF;color:#5B2EE5;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:transform .12s}",
+    ".ph-buy:active{transform:scale(.97)}",
+
+    ".ph-qty-box{width:100%;height:36px;margin-top:4px;border-radius:10px;background:#F2F4F7;display:flex;align-items:center;justify-content:space-between;padding:0 4px}",
+    ".ph-qbtn{width:30px;height:28px;border:none;border-radius:8px;background:#FFFFFF;color:#1F2026;font-size:17px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.06)}",
+    ".ph-qnum{font-size:13.5px;font-weight:700;color:#1F2026}",
+
+    ".yr-uz-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px) scale(.94);opacity:0;pointer-events:none;z-index:9998;display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border-radius:16px;background:rgba(28,30,34,.95);color:#FFF;font-size:13.5px;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.28);transition:all .24s cubic-bezier(.2,.8,.2,1);white-space:nowrap}",
     ".yr-uz-toast.show{opacity:1;transform:translate(-50%,0) scale(1)}",
     ".yr-uz-chk{width:24px;height:24px;border-radius:50%;background:#12B76A;color:#FFF;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}",
 
-    "#yrCornerChatDrawer{display:none;position:fixed;left:10px;right:10px;bottom:10px;max-width:420px;margin:0 auto;height:72dvh;max-height:580px;z-index:110;background:rgba(255,255,255,.88);backdrop-filter:blur(28px) saturate(180%);-webkit-backdrop-filter:blur(28px) saturate(180%);border:1px solid rgba(255,255,255,.96);box-shadow:0 22px 54px rgba(15,20,30,.28);flex-direction:column;overflow:hidden;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);animation:yrCardIn .24s ease both}",
+    "#yrCornerChatDrawer{display:none;position:fixed;left:10px;right:10px;bottom:10px;max-width:420px;margin:0 auto;height:72dvh;max-height:580px;z-index:110;background:rgba(255,255,255,.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid #ECEEF2;border-radius:20px;box-shadow:0 22px 54px rgba(15,20,30,.24);flex-direction:column;overflow:hidden;animation:yrCardIn .22s ease both}",
     "#yrCornerChatDrawer.open{display:flex}",
-    ".cc-hdr{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.78);background:rgba(255,255,255,.55)}",
-    ".cc-hdr strong{font-size:13px;color:#161513}",
-    ".cc-cls{width:28px;height:28px;border:none;background:rgba(0,0,0,.08);color:#161513;font-weight:700;cursor:pointer;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}",
+    ".cc-hdr{display:flex;align-items:center;justify-content:space-between;padding:11px 14px;border-bottom:1px solid #F0F1F4;background:#FFF}",
+    ".cc-hdr strong{font-size:13.5px;color:#1F2026}",
+    ".cc-cls{width:28px;height:28px;border:none;border-radius:50%;background:#F2F4F7;color:#1F2026;font-weight:700;cursor:pointer}",
     "#yrCornerChatDrawer #cc{flex:1 1 auto;padding:10px 12px;overflow-y:auto}",
-    "#yrCornerChatDrawer .yr-moved-bar{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:100%!important;padding:8px 10px!important;background:rgba(255,255,255,.68)!important;border-top:1px solid rgba(255,255,255,.85)!important}",
+    "#yrCornerChatDrawer .yr-moved-bar{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;width:100%!important;padding:8px 10px!important;background:#FFF!important;border-top:1px solid #F0F1F4!important}",
 
-    ".yr-modal{display:none;position:fixed;inset:0;background:rgba(18,22,28,.4);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);z-index:130;align-items:center;justify-content:center;padding:16px}",
-    ".yr-modal .mc{width:100%;max-width:375px;max-height:90dvh;overflow-y:auto;background:rgba(255,255,255,.9);backdrop-filter:blur(26px) saturate(170%);border:1px solid rgba(255,255,255,.95);padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.22);clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px);animation:yrCardIn .24s ease both}",
-    ".yr-modal h3{font-size:16px;margin-bottom:4px}",
-    ".yr-modal p{font-size:12px;color:#55524C;margin-bottom:10px;line-height:1.45}",
-    ".yr-modal input,.yr-modal select{width:100%;padding:10px 12px;border:1px solid rgba(0,0,0,.1);background:rgba(255,255,255,.94);font-size:14px;margin-bottom:8px;outline:none;border-radius:10px}",
-    ".ct-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid rgba(0,0,0,.06);font-size:13px}",
+    ".yr-modal{display:none;position:fixed;inset:0;background:rgba(18,22,28,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:130;align-items:center;justify-content:center;padding:16px}",
+    ".yr-modal .mc{width:100%;max-width:375px;max-height:90dvh;overflow-y:auto;background:#FFFFFF;border-radius:20px;padding:20px;box-shadow:0 24px 60px rgba(0,0,0,.22);animation:yrCardIn .22s ease both}",
+    ".yr-modal h3{font-size:16px;margin-bottom:4px;color:#1F2026}",
+    ".yr-modal p{font-size:12.5px;color:#5A5E66;margin-bottom:10px;line-height:1.45}",
+    ".yr-modal input,.yr-modal select{width:100%;padding:10px 12px;border:1px solid #E4E7EC;background:#F9FAFB;font-size:14px;margin-bottom:8px;outline:none;border-radius:10px}",
+    ".ct-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #F0F1F4;font-size:13px}",
     ".ct-qty{display:flex;align-items:center;gap:6px}",
-    ".ct-qbtn{width:26px;height:26px;border-radius:8px;border:1px solid rgba(0,0,0,.12);background:#FFF;font-weight:700;cursor:pointer}",
-    ".ct-sum{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.92);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:12.5px;line-height:1.55}",
+    ".ct-qbtn{width:26px;height:26px;border-radius:8px;border:1px solid #E4E7EC;background:#FFF;font-weight:700;cursor:pointer}",
+    ".ct-sum{background:#F5F7FA;border-radius:12px;padding:10px 12px;margin:8px 0;font-size:12.5px;line-height:1.55}",
     ".pay-tabs{display:flex;gap:6px;margin-bottom:8px}",
-    ".pay-tab{flex:1;padding:8px;border:1px solid rgba(0,0,0,.12);background:rgba(255,255,255,.84);font-size:12px;font-weight:700;cursor:pointer;text-align:center;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}",
-    ".pay-tab.humo.on{background:#1B5E40;color:#FFF;border-color:#1B5E40}",
+    ".pay-tab{flex:1;padding:8px;border:1px solid #E4E7EC;border-radius:10px;background:#FFF;font-size:12px;font-weight:700;cursor:pointer;text-align:center}",
+    ".pay-tab.humo.on{background:#12B76A;color:#FFF;border-color:#12B76A}",
     ".pay-tab.uzcard.on{background:#1A5FB4;color:#FFF;border-color:#1A5FB4}",
-    ".card-box{background:rgba(255,255,255,.68);border:1px solid rgba(255,255,255,.92);border-radius:12px;padding:10px;margin-bottom:8px}",
+    ".card-box{background:#F5F7FA;border-radius:12px;padding:10px;margin-bottom:8px}",
     ".card-row{display:flex;gap:8px}",
     ".card-row input{margin-bottom:0}"
   ].join("");
   document.head.appendChild(st);
-    var header = document.querySelector("header");
+   var header = document.querySelector("header");
   var brandEl = header ? header.querySelector(".brand") : null;
   var cc = document.getElementById("cc");
 
   if (brandEl) {
     brandEl.innerHTML = [
       '<div class="hdr-shop-grp">',
-      '  <button type="button" class="h-ico" id="hFavBtn" title="Sevimlilar">&#9829;<span class="h-badge" id="hFavBadge">0</span></button>',
+      '  <button type="button" class="h-ico" id="hFavBtn" title="Sevimlilar">&#9825;<span class="h-badge" id="hFavBadge">0</span></button>',
       '  <button type="button" class="h-ico" id="hCartBtn" title="Savat">&#128722;<span class="h-badge" id="hCartBadge">0</span></button>',
       '  <button type="button" class="h-ico dark" id="hAddBtn" title="Yangi tovar">+</button>',
       '</div>'
@@ -225,7 +231,7 @@
   fullWrap.id = "yrStoreFull";
   fullWrap.innerHTML = [
     '<div class="mk-ai-search">',
-    '  <input type="search" class="mk-search" id="mkSearchInp" placeholder="Smartfon qidiring yoki AI dan so\'rang...">',
+    '  <input type="search" class="mk-search" id="mkSearchInp" placeholder="Mahsulotlar qidirish...">',
     '  <button type="button" class="mk-mic-btn" id="mkVoiceBtn" title="Ovozli AI"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg></button>',
     '  <button type="button" class="mk-ai-btn" id="mkAskAiBtn" title="Yuborish / AI"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>',
     '</div>',
@@ -275,9 +281,9 @@
   detModal.className = "yr-modal";
   detModal.innerHTML = [
     '<div class="mc">',
-    '  <div id="detImgBox" style="display:flex;justify-content:center;padding:10px;background:#FFF;border:1px solid rgba(0,0,0,.06);margin-bottom:10px;border-radius:12px"></div>',
+    '  <div id="detImgBox" style="display:flex;justify-content:center;padding:10px;background:#F4F5F8;margin-bottom:10px;border-radius:14px"></div>',
     '  <h3 id="detTitle"></h3>',
-    '  <div id="detPrice" style="color:#145A3B;font-weight:800;font-size:15px;margin-bottom:8px"></div>',
+    '  <div id="detPrice" style="color:#1F2026;font-weight:800;font-size:16px;margin-bottom:8px"></div>',
     '  <p id="detSpecs"></p>',
     '  <p id="detPerks"></p>',
     '  <div class="ma">',
@@ -312,13 +318,13 @@
     '  <h3>Savat, Pochta va Avto-To\'lov</h3>',
     '  <p>Pochta xizmatini tanlang va Humo yoki Uzcard orqali avtomatik to\'lov qiling.</p>',
     '  <div id="ctList"></div>',
-    '  <label style="font-size:11px;font-weight:700;color:#55524C;display:block;margin:6px 0 4px">Yetkazib berish (Pochta xizmati)</label>',
+    '  <label style="font-size:11px;font-weight:700;color:#5A5E66;display:block;margin:6px 0 4px">Yetkazib berish (Pochta xizmati)</label>',
     '  <select id="ctCourier">' + courierOptions + '</select>',
     '  <input type="text" id="ctAddress" placeholder="Manzil: Viloyat, tuman, ko\'cha / mo\'ljal">',
     '  <input type="text" id="ctUserName" placeholder="Qabul qiluvchi ismi">',
     '  <input type="tel" id="ctUserPhone" placeholder="Telefon (+998 90 123 45 67)">',
     '  <div class="ct-sum" id="ctSummary">Savat bo\'sh</div>',
-    '  <label style="font-size:11px;font-weight:700;color:#55524C;display:block;margin:4px 0">To\'lov tizimi (Avtomatik yechish)</label>',
+    '  <label style="font-size:11px;font-weight:700;color:#5A5E66;display:block;margin:4px 0">To\'lov tizimi (Avtomatik yechish)</label>',
     '  <div class="pay-tabs">',
     '    <button type="button" class="pay-tab humo on" id="payTabHumo">HUMO (9860)</button>',
     '    <button type="button" class="pay-tab uzcard" id="payTabUzcard">UZCARD (8600)</button>',
@@ -361,7 +367,7 @@
     '</div>'
   ].join("");
   document.body.appendChild(addModal);
-                                                                     var grid = document.getElementById("stGrid");
+    var grid = document.getElementById("stGrid");
   var cartBadge = document.getElementById("hCartBadge");
   var favBadge = document.getElementById("hFavBadge");
   var paySystem = "HUMO";
@@ -383,6 +389,13 @@
     }, 2000);
   }
 
+  function getCartQty(id) {
+    for (var i = 0; i < cart.length; i++) {
+      if (cart[i].id === id) return cart[i].qty;
+    }
+    return 0;
+  }
+
   function updateBadges() {
     var totalQty = 0;
     cart.forEach(function(c) { totalQty += c.qty; });
@@ -396,7 +409,7 @@
     }
   }
 
-  function addToCart(item) {
+  function addToCart(item, showToastFlag) {
     var found = null;
     for (var i = 0; i < cart.length; i++) {
       if (cart[i].id === item.id) { found = cart[i]; break; }
@@ -405,7 +418,21 @@
     else cart.push({ id: item.id, name: item.name, priceNum: item.priceNum, qty: 1 });
     saveJSON(CART_KEY, cart);
     updateBadges();
-    showAddedToast();
+    renderGrid("");
+    if (showToastFlag !== false) showAddedToast();
+  }
+
+  function decFromCart(item) {
+    for (var i = 0; i < cart.length; i++) {
+      if (cart[i].id === item.id) {
+        if (cart[i].qty > 1) cart[i].qty -= 1;
+        else cart.splice(i, 1);
+        break;
+      }
+    }
+    saveJSON(CART_KEY, cart);
+    updateBadges();
+    renderGrid("");
   }
 
   function toggleFav(id) {
@@ -475,7 +502,7 @@
     });
 
     if (!filtered.length) {
-      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:28px 12px;color:#55524C;font-size:13px">Mos smartfon topilmadi. Yuqoridagi <b>↑</b> tugmasini bosib AI sotuvchidan so\'rang.</div>';
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:28px 12px;color:#5A5E66;font-size:13px">Mos smartfon topilmadi. Yuqoridagi <b>↑</b> tugmasini bosib AI sotuvchidan so\'rang.</div>';
       return;
     }
 
@@ -483,30 +510,50 @@
       var isHit = hl && hl.indexOf(it.name.toLowerCase().slice(0, 11)) !== -1;
       var isCmp = compareQueue.indexOf(it.id) !== -1;
       var isFav = favs.indexOf(it.id) !== -1;
+      var qty = getCartQty(it.id);
 
       var wrapDiv = document.createElement("div");
       wrapDiv.className = "ph-wrap";
-      wrapDiv.style.animationDelay = (idx * 0.04) + "s";
+      wrapDiv.style.animationDelay = (idx * 0.03) + "s";
+
+      var actionHtml = qty > 0
+        ? '<div class="ph-qty-box"><button type="button" class="ph-qbtn" data-q="dec">−</button><span class="ph-qnum">' + qty + '</span><button type="button" class="ph-qbtn" data-q="inc">+</button></div>'
+        : '<button type="button" class="ph-buy">Xaridga</button>';
 
       var card = document.createElement("div");
       card.className = "ph-card" + (isHit ? " hit" : "") + (isCmp ? " cmp" : "");
       card.innerHTML = [
         '<button type="button" class="ph-fav' + (isFav ? " on" : "") + '" title="Sevimlilar">' + (isFav ? "&#9829;" : "&#9825;") + '</button>',
         '<div class="ph-img">' + phoneSvg(it) + '</div>',
-        '<div class="ph-nm">' + app.esc(it.name) + '</div>',
-        '<div class="ph-pr">' + fmtSum(it.priceNum) + '</div>',
-        '<div class="ph-btns">',
-        '  <button type="button" class="ph-det">Batafsil</button>',
-        '  <button type="button" class="ph-cmp' + (isCmp ? " on" : "") + '">' + (isCmp ? "Tanlandi" : "Solishtir") + '</button>',
+        '<div class="ph-info">',
+        '  <div class="ph-pr">' + fmtSum(it.priceNum) + '</div>',
+        '  <div class="ph-nm">' + app.esc(it.name) + '</div>',
+        '  <div class="ph-btns">',
+        '    <button type="button" class="ph-det">Batafsil</button>',
+        '    <button type="button" class="ph-cmp' + (isCmp ? " on" : "") + '">' + (isCmp ? "Tanlandi" : "Solishtir") + '</button>',
+        '  </div>',
         '</div>',
-        '<button type="button" class="ph-buy">Xaridga</button>'
+        actionHtml
       ].join("");
 
       card.querySelector(".ph-fav").addEventListener("click", function() { toggleFav(it.id); });
       card.querySelector(".ph-img").addEventListener("click", function() { openDetail(it); });
+      card.querySelector(".ph-nm").addEventListener("click", function() { openDetail(it); });
       card.querySelector(".ph-det").addEventListener("click", function() { openDetail(it); });
       card.querySelector(".ph-cmp").addEventListener("click", function() { toggleCompare(it); });
-      card.querySelector(".ph-buy").addEventListener("click", function() { addToCart(it); });
+
+      var buyBtn = card.querySelector(".ph-buy");
+      if (buyBtn) {
+        buyBtn.addEventListener("click", function() { addToCart(it, true); });
+      }
+      var decBtn = card.querySelector('[data-q="dec"]');
+      if (decBtn) {
+        decBtn.addEventListener("click", function() { decFromCart(it); });
+      }
+      var incBtn = card.querySelector('[data-q="inc"]');
+      if (incBtn) {
+        incBtn.addEventListener("click", function() { addToCart(it, true); });
+      }
 
       wrapDiv.appendChild(card);
       grid.appendChild(wrapDiv);
@@ -525,10 +572,10 @@
       var row = document.createElement("div");
       row.className = "ct-row";
       row.innerHTML = [
-        '<div style="flex:1;padding-right:6px"><strong>' + app.esc(it.name) + '</strong><br><span style="color:#145A3B;font-size:12px">' + fmtSum(it.priceNum) + '</span></div>',
-        '<button type="button" class="st-tab on" style="padding:5px 9px">Xaridga</button>'
+        '<div style="flex:1;padding-right:6px"><strong>' + app.esc(it.name) + '</strong><br><span style="color:#1F2026;font-size:12px">' + fmtSum(it.priceNum) + '</span></div>',
+        '<button type="button" class="st-tab on" style="padding:5px 10px">Xaridga</button>'
       ].join("");
-      row.querySelector("button").addEventListener("click", function() { addToCart(it); });
+      row.querySelector("button").addEventListener("click", function() { addToCart(it, true); });
       box.appendChild(row);
     });
   }
@@ -558,9 +605,9 @@
       var row = document.createElement("div");
       row.className = "ct-row";
       row.innerHTML = [
-        '<div style="flex:1;padding-right:6px"><strong>' + app.esc(c.name) + '</strong><br><span style="color:#145A3B;font-size:12px">' + fmtSum(c.priceNum * c.qty) + '</span></div>',
+        '<div style="flex:1;padding-right:6px"><strong>' + app.esc(c.name) + '</strong><br><span style="color:#1F2026;font-size:12px">' + fmtSum(c.priceNum * c.qty) + '</span></div>',
         '<div class="ct-qty">',
-        '  <button type="button" class="ct-qbtn" data-act="dec">-</button>',
+        '  <button type="button" class="ct-qbtn" data-act="dec">−</button>',
         '  <span>' + c.qty + '</span>',
         '  <button type="button" class="ct-qbtn" data-act="inc">+</button>',
         '</div>'
@@ -572,6 +619,7 @@
         saveJSON(CART_KEY, cart);
         updateBadges();
         renderCartModal();
+        renderGrid("");
       });
 
       row.querySelector('[data-act="inc"]').addEventListener("click", function() {
@@ -579,6 +627,7 @@
         saveJSON(CART_KEY, cart);
         updateBadges();
         renderCartModal();
+        renderGrid("");
       });
 
       listEl.appendChild(row);
@@ -589,7 +638,7 @@
     sumEl.innerHTML = [
       "Tovarlar narxi: <strong>" + fmtSum(subTotal) + "</strong>",
       "Pochta (" + app.esc(cour.name.split(" (")[0]) + "): <strong>" + fmtSum(cour.fee) + "</strong> (" + cour.eta + ")",
-      "Jami avtomatik to'lov: <strong style='color:#145A3B;font-size:14px'>" + fmtSum(grandTotal) + "</strong>"
+      "Jami avtomatik to'lov: <strong style='color:#1F2026;font-size:14px'>" + fmtSum(grandTotal) + "</strong>"
     ].join("<br>");
   }
 
@@ -691,7 +740,7 @@
 
   document.getElementById("detClose").addEventListener("click", function() { detModal.style.display = "none"; });
   document.getElementById("detAddCart").addEventListener("click", function() {
-    if (currentDetailItem) addToCart(currentDetailItem);
+    if (currentDetailItem) addToCart(currentDetailItem, true);
     detModal.style.display = "none";
   });
 
@@ -765,6 +814,7 @@
       cart = [];
       saveJSON(CART_KEY, cart);
       updateBadges();
+      renderGrid("");
       orderBtn.disabled = false;
       orderBtn.textContent = "Avto-to'lov va Buyurtma";
       cartModal.style.display = "none";
@@ -810,4 +860,4 @@
   updateBadges();
   renderGrid("");
 })(window.YR);
-      
+                                
