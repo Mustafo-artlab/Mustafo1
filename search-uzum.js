@@ -16,15 +16,28 @@
   st.textContent = [
     "#uzSearchDrop{display:none;position:fixed;left:0;right:0;top:0;bottom:0;z-index:175;background:#FFFFFF;flex-direction:column;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}",
     "#uzSearchDrop.open{display:flex}",
-    ".uzs-top{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #F0F1F4;background:#FFFFFF;flex-shrink:0}",
-    ".uzs-back{width:36px;height:36px;border:none;border-radius:12px;background:#F2F4F7;color:#1F2026;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}",
+    ".uzs-top{display:flex;align-items:center;gap:7px;padding:10px 10px;border-bottom:1px solid #F0F1F4;background:#FFFFFF;flex-shrink:0}",
+    ".uzs-back{width:34px;height:34px;border:none;border-radius:11px;background:#F2F4F7;color:#1F2026;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}",
     ".uzs-back::after{content:'';width:9px;height:9px;border-left:2.3px solid #1F2026;border-bottom:2.3px solid #1F2026;transform:rotate(45deg);margin-left:3px}",
-    ".uzs-box{flex:1;display:flex;align-items:center;gap:6px;background:#F2F4F7;border-radius:14px;padding:0 10px 0 12px;height:40px}",
-    ".uzs-box svg{color:#70757F;flex-shrink:0}",
-    ".uzs-inp{flex:1;min-width:0;border:none;background:transparent;font-size:15px;color:#1F2026;outline:none}",
-    ".uzs-clr{width:22px;height:22px;border:none;border-radius:50%;background:#C9CDD4;color:#FFF;font-size:12px;font-weight:700;display:none;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}",
-    ".uzs-clr.on{display:inline-flex}",
-    ".uzs-ai-go{width:36px;height:36px;border:none;border-radius:50%;background:#12B76A;color:#FFF;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0}",
+
+    ".uzs-box{flex:1;display:flex;align-items:center;gap:6px;background:#F2F4F7;border-radius:20px;padding:0 5px 0 13px;height:40px;min-width:0}",
+    ".uzs-inp{flex:1;min-width:0;border:none;background:transparent;font-size:14.5px;color:#1F2026;outline:none}",
+    ".uzs-inp::-webkit-search-cancel-button,.uzs-inp::-webkit-search-decoration{display:none;-webkit-appearance:none}",
+
+    /* Yashil kattaroq lupa (qidirish tugmasi) */
+    ".uzs-lupa{width:32px;height:32px;border:none;border-radius:50%;background:transparent;color:#12B76A;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:transform .12s}",
+    ".uzs-lupa:active{transform:scale(.88)}",
+
+    /* O'zining oddiy mikrofoni (strelkaning chap yonida) */
+    ".uzs-mic{width:36px;height:36px;border:none;border-radius:50%;background:rgba(0,0,0,.04);color:#1B1A18;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:transform .12s,background .15s}",
+    ".uzs-mic:active{transform:scale(.9)}",
+    ".uzs-mic.rec{background:#E53935;color:#FFFFFF;animation:uzMicPulse 1s infinite}",
+    "@keyframes uzMicPulse{0%,100%{box-shadow:0 0 0 0 rgba(229,57,53,.45)}50%{box-shadow:0 0 0 7px rgba(229,57,53,0)}}",
+
+    /* AI ga yuboradigan strelka tugmasi (o'zining qora uslubi) */
+    ".uzs-ai-go{width:36px;height:36px;border:none;border-radius:50%;background:#D5D7DC;color:#FFFFFF;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;transition:transform .12s,background .15s}",
+    ".uzs-ai-go.ready{background:#1F2026}",
+    ".uzs-ai-go:active{transform:scale(.9)}",
 
     ".uzs-body{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:6px 0 24px}",
     ".uzs-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #F7F8FA;cursor:pointer}",
@@ -52,10 +65,10 @@
     '<div class="uzs-top">',
     '  <button type="button" class="uzs-back" id="uzsBackBtn" title="Yopish"></button>',
     '  <div class="uzs-box">',
-    '    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
-    '    <input type="search" class="uzs-inp" id="uzsInp" placeholder="Mahsulotlar qidirish...">',
-    '    <button type="button" class="uzs-clr" id="uzsClrBtn">&#10005;</button>',
+    '    <input type="text" class="uzs-inp" id="uzsInp" placeholder="Mahsulotlar qidirish...">',
+    '    <button type="button" class="uzs-lupa" id="uzsLupaBtn" title="Qidirish"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7.5"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></button>',
     '  </div>',
+    '  <button type="button" class="uzs-mic" id="uzsMicBtn" title="Ovoz bilan yozish"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><line x1="12" y1="17" x2="12" y2="21"/><line x1="8" y1="21" x2="16" y2="21"/></svg></button>',
     '  <button type="button" class="uzs-ai-go" id="uzsAiGoBtn" title="AI dan so\'rash"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg></button>',
     '</div>',
     '<div class="uzs-body" id="uzsBody"></div>'
@@ -63,8 +76,13 @@
   document.body.appendChild(panel);
 
   var uzsInp = document.getElementById("uzsInp");
-  var uzsClr = document.getElementById("uzsClrBtn");
+  var uzsLupa = document.getElementById("uzsLupaBtn");
+  var uzsMic = document.getElementById("uzsMicBtn");
+  var uzsAiGo = document.getElementById("uzsAiGoBtn");
   var uzsBody = document.getElementById("uzsBody");
+
+  var rec = null;
+  var isRecording = false;
 
   function fmtSum(n) {
     return String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
@@ -98,7 +116,16 @@
     return text.slice(0, i) + "<b>" + text.slice(i, i + q.length) + "</b>" + text.slice(i + q.length);
   }
 
+  function stopVoice() {
+    if (rec && isRecording) {
+      try { rec.stop(); } catch (e) {}
+    }
+    isRecording = false;
+    uzsMic.classList.remove("rec");
+  }
+
   function applyQueryToStore(q) {
+    stopVoice();
     saveHistory(q);
     panel.classList.remove("open");
     var mainInp = document.getElementById("mkSearchInp");
@@ -108,17 +135,19 @@
     }
   }
 
+  function updateAiBtn() {
+    uzsAiGo.classList.toggle("ready", (uzsInp.value || "").trim().length > 0);
+  }
+
   function renderSuggestions(q) {
     var query = (q || "").trim();
     var ql = query.toLowerCase();
-    uzsClr.classList.toggle("on", query.length > 0);
+    updateAiBtn();
 
     var hist = loadJSON(HIST_KEY, []);
     var items = loadJSON(STORE_KEY, []);
-
     var html = [];
 
-    // 1) Oxirgi qidiruvlar (soat ikonkasi + x)
     var matchedHist = hist.filter(function(x) { return !ql || x.toLowerCase().indexOf(ql) !== -1; });
     matchedHist.slice(0, 3).forEach(function(h) {
       html.push(
@@ -130,7 +159,6 @@
       );
     });
 
-    // 2) Ommabop / mos tavsiyalar (lupa ikonkasi)
     var pool = POPULAR.slice();
     items.forEach(function(it) {
       if (it && it.name && pool.indexOf(it.name) === -1) pool.push(it.name);
@@ -148,7 +176,6 @@
       );
     });
 
-    // 3) Mos smartfonlar ro'yxati (rasmdagidek pastki blok)
     var matchedItems = items.filter(function(it) {
       if (!ql) return true;
       var hay = ((it.name || "") + " " + (it.brand || "") + " " + (it.specs || "")).toLowerCase();
@@ -184,13 +211,53 @@
   }
 
   document.getElementById("uzsBackBtn").onclick = function() {
+    stopVoice();
     panel.classList.remove("open");
   };
 
-  uzsClr.onclick = function() {
-    uzsInp.value = "";
-    renderSuggestions("");
-    uzsInp.focus();
+  uzsLupa.onclick = function() {
+    applyQueryToStore(uzsInp.value);
+  };
+
+  uzsMic.onclick = function() {
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      if (window.YR && typeof window.YR.showToast === "function") {
+        window.YR.showToast("Bu brauzerda ovozli yozish qo'llab-quvvatlanmaydi");
+      }
+      return;
+    }
+    if (isRecording) {
+      stopVoice();
+      return;
+    }
+    try {
+      rec = new SR();
+      rec.lang = "uz-UZ";
+      rec.interimResults = true;
+      rec.continuous = false;
+
+      rec.onstart = function() {
+        isRecording = true;
+        uzsMic.classList.add("rec");
+      };
+      rec.onresult = function(e) {
+        var txt = "";
+        for (var i = 0; i < e.results.length; i++) {
+          txt += e.results[i][0].transcript;
+        }
+        uzsInp.value = txt.trim();
+        renderSuggestions(uzsInp.value);
+      };
+      rec.onerror = function() { stopVoice(); };
+      rec.onend = function() {
+        isRecording = false;
+        uzsMic.classList.remove("rec");
+      };
+      rec.start();
+    } catch (e) {
+      stopVoice();
+    }
   };
 
   uzsInp.addEventListener("input", function() {
@@ -204,7 +271,8 @@
     }
   });
 
-  document.getElementById("uzsAiGoBtn").onclick = function() {
+  uzsAiGo.onclick = function() {
+    stopVoice();
     var txt = (uzsInp.value || "").trim();
     saveHistory(txt);
     panel.classList.remove("open");
@@ -230,7 +298,6 @@
     }
   });
 
-  // Asosiy qidiruv satriga bosilganda miltillamasdan Uzum uslubidagi qidiruvni ochish
   document.addEventListener("focusin", function(e) {
     if (e.target && e.target.id === "mkSearchInp") {
       e.target.blur();
