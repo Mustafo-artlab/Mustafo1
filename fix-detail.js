@@ -9,14 +9,21 @@
     "#detAddCart:active{background:#0E9F5B!important}",
     "#detPrice{color:#0E9F5B!important}",
 
-    /* Savat va To'lov oynasidagi Orqaga (Nazad) tugmasi */
     "#uzCartClose,#uzPayBack{width:38px!important;height:38px!important;border-radius:12px!important;background:#F2F4F7!important;color:#1F2026!important;border:1px solid #E4E7EC!important;font-size:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;transition:transform .12s,background .12s!important}",
     "#uzCartClose::after,#uzPayBack::after{content:'';width:10px;height:10px;border-left:2.4px solid #1F2026;border-bottom:2.4px solid #1F2026;transform:rotate(45deg);margin-left:4px}",
     "#uzCartClose:active,#uzPayBack:active{transform:scale(.9);background:#E4E7EC!important}",
 
-    /* Yurakchaning "pulq" etib oldinga qalqib chiqish animatsiyasi */
-    "@keyframes yrHeartPop{0%{transform:scale(1)}32%{transform:scale(1.42)}62%{transform:scale(.9)}100%{transform:scale(1)}}",
-    ".yr-heart-pop{animation:yrHeartPop .36s cubic-bezier(.22,1,.36,1)}"
+    /* Yurakchaning qalqib chiqib, vibratsiya bilan zarb urilib tushishi */
+    "@keyframes yrHeartSlam{",
+    "  0%{transform:translateY(0) scale(1) rotate(0deg)}",
+    "  24%{transform:translateY(-10px) scale(1.62) rotate(-10deg)}",
+    "  44%{transform:translateY(-8px) scale(1.48) rotate(8deg)}",
+    "  60%{transform:translateY(2px) scale(.82) rotate(0deg)}",
+    "  74%{transform:translateY(-3px) scale(1.12) rotate(-3deg)}",
+    "  86%{transform:translateY(1px) scale(.95) rotate(2deg)}",
+    "  100%{transform:translateY(0) scale(1) rotate(0deg)}",
+    "}",
+    ".yr-heart-slam{animation:yrHeartSlam .46s cubic-bezier(.2,.85,.3,1)!important;transform-origin:center center!important}"
   ].join("");
   document.head.appendChild(st);
 
@@ -61,24 +68,23 @@
     if (popFav) {
       var hFavBtn = document.getElementById("hFavBtn");
       if (hFavBtn) {
-        hFavBtn.classList.remove("yr-heart-pop");
+        hFavBtn.classList.remove("yr-heart-slam");
         void hFavBtn.offsetWidth;
-        hFavBtn.classList.add("yr-heart-pop");
+        hFavBtn.classList.add("yr-heart-slam");
       }
     }
   }
 
-  function getItemIdFromCard(card) {
-    if (!card) return null;
-    var nmEl = card.querySelector(".ph-nm");
-    if (!nmEl) return null;
-    var name = (nmEl.textContent || "").trim();
+  function getItemId(card) {
+    var nmEl = card ? card.querySelector(".ph-nm") : null;
+    var name = nmEl ? (nmEl.textContent || "").trim().toLowerCase() : "";
+    if (!name) return null;
     var items = [];
     try { items = JSON.parse(localStorage.getItem(STORE_KEY) || "[]") || []; } catch (e) {}
     for (var i = 0; i < items.length; i++) {
-      if ((items[i].name || "").trim() === name) return items[i].id;
+      if ((items[i].name || "").trim().toLowerCase() === name) return items[i].id;
     }
-    return null;
+    return name;
   }
 
   function pushBackState(name) {
@@ -102,40 +108,43 @@
     }
   });
 
-  // Yurakcha bosilganda butun vitrinani qayta chizmasdan, faqat o'zini "pulq" ettirish
   document.addEventListener("click", function(e) {
     var favBtn = e.target.closest(".ph-fav");
     if (favBtn) {
-      var card = favBtn.closest(".ph-card");
-      var id = getItemIdFromCard(card);
-      if (id) {
-        e.preventDefault();
-        e.stopPropagation();
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
 
-        var favs = [];
-        try { favs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]") || []; } catch (err) {}
-        var idx = favs.indexOf(id);
-        var added = false;
-        if (idx !== -1) {
-          favs.splice(idx, 1);
-          favBtn.classList.remove("on");
-          favBtn.innerHTML = "&#9825;";
-        } else {
-          favs.push(id);
-          added = true;
-          favBtn.classList.add("on");
-          favBtn.innerHTML = "&#9829;";
-        }
-        try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (err) {}
-
-        // "Pulq" etib qalqib chiqish
-        favBtn.classList.remove("yr-heart-pop");
-        void favBtn.offsetWidth;
-        favBtn.classList.add("yr-heart-pop");
-
-        fixBadges(added);
-        return;
+      // Telefon vibratsiyasi (qalqish + zarb bilan tushish)
+      if (typeof navigator.vibrate === "function") {
+        navigator.vibrate([18, 35, 32]);
       }
+
+      var card = favBtn.closest(".ph-card");
+      var id = getItemId(card);
+      var favs = [];
+      try { favs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]") || []; } catch (err) {}
+
+      var isOn = favBtn.classList.contains("on");
+      if (isOn) {
+        favBtn.classList.remove("on");
+        favBtn.innerHTML = "&#9825;";
+        if (id) favs = favs.filter(function(x) { return x !== id; });
+      } else {
+        favBtn.classList.add("on");
+        favBtn.innerHTML = "&#9829;";
+        if (id && favs.indexOf(id) === -1) favs.push(id);
+      }
+
+      try { localStorage.setItem(FAV_KEY, JSON.stringify(favs)); } catch (err) {}
+
+      // Qalqib chiqib zarb bilan qaytib tushish animatsiyasi
+      favBtn.classList.remove("yr-heart-slam");
+      void favBtn.offsetWidth;
+      favBtn.classList.add("yr-heart-slam");
+
+      fixBadges(!isOn);
+      return;
     }
 
     if (e.target.closest("#hCartBtn")) pushBackState("cart");
